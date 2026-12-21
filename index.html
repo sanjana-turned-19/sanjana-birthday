@@ -4866,11 +4866,13 @@
           let scratching = false;
           let scratchCount = 0;
           function eraseAt(e) {
-            const x = e.clientX - bounds.left;
-            const y = e.clientY - bounds.top;
+            const currentBounds = scratchLayer.getBoundingClientRect();
+            if (!currentBounds.width || !currentBounds.height) return;
+            const x = (e.clientX - currentBounds.left) * width / currentBounds.width;
+            const y = (e.clientY - currentBounds.top) * height / currentBounds.height;
             ctx.globalCompositeOperation = "destination-out";
             ctx.beginPath();
-            ctx.arc(x, y, 34, 0, Math.PI * 2);
+            ctx.arc(x, y, 34 * width / currentBounds.width, 0, Math.PI * 2);
             ctx.fill();
             scratchCount++;
             if (scratchCount % 12 === 0) checkScratchProgress(e);
