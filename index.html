@@ -4777,17 +4777,17 @@
             const productLink = productLinkField ? productLinkField.value.trim() : "";
             const messageContent = wish || v.desc;
             const message = [
-              "Hiii Mannnn! ❤️",
+              "Hiii Mannn!",
               "",
-              `${CONFIG.herName} ${hasWishInput ? "has a birthday wish!" : "wants to tell you something!"}`,
+              hasWishInput ? "I have a birthday wish!" : "I want to tell you something!",
               "",
               `- Category: ${category}`,
               `${hasWishInput ? "- Wish:" : "- Message:"} ${messageContent}`,
               ...(productLinkField ? [`- Product link: ${productLink || "Not provided"}`] : []),
               "",
               hasWishInput
-                ? "Please review my request, Finance Department! 😂💗"
-                : "I'm here to listen, always. 💗"
+                ? "Please review my request, Finance Department!"
+                : "I'm here to listen, always."
             ].join("\n");
             const whatsappUrl = new URL(`https://wa.me/${WHATSAPP_NUMBER}`);
             whatsappUrl.searchParams.set("text", message);
