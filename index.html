@@ -2949,7 +2949,8 @@
         cutting: "Easyyy, birthday girl! That's your pink lotus velvet cake we're slicing… save the prettiest piece for me! 🎂🪷",
         sliced: "Perfect slice for my perfect girl! Now take your first birthday bite… and don't forget your Man is waiting for his share! 😋❤️",
         bitten: "Awww, look at my little birthday baby! I bet you've got the cutest frosting smile right now. Wish I could kiss it away! 😘🩷",
-        fedGod: "Mannn officially accepts this royal birthday offering! In return: unlimited forehead kisses, tight hugs and lifetime pampering. Deal? 👑💕"
+        fedGod: "Oops, I ate the whole cake! I eat a lot... I can't get full with just one slice. Sorry! 🤣😂",
+        fedGodBeforeBite: "Oops, I ate the whole cake! I eat a lot... I can't get full with just one slice. Sorry! 🤣😂 Hope you got your bite... if not, better luck next time! 😜"
       },
 
       // Long-distance note
@@ -3637,6 +3638,8 @@
       let cakeState = "lit";
       let cutT = 0;
       let biteT = -1;
+      let cakeEatT = 0;
+      let ateBeforeBite = false;
       let hasBiteMark = false;
       let smoke = [];
       let crumbs = [];
@@ -3964,6 +3967,23 @@
         cakeTime += 0.018;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+        if (cakeState === "eating") {
+          cakeEatT = Math.min(1, cakeEatT + 0.025);
+          if (cakeEatT === 1) {
+            cakeState = "eaten";
+            SFX.chime();
+            const r = cakeCv.getBoundingClientRect();
+            burst(r.left + r.width / 2, r.top + r.height * 0.55, 75);
+            $("#cakeStepPill").textContent = "Step 4 · Cake Devoured!";
+            const cakeMessage = ateBeforeBite
+              ? CONFIG.cakeText.fedGodBeforeBite
+              : CONFIG.cakeText.fedGod;
+            $("#cakeReaction").textContent = cakeMessage;
+            $("#feedBtn").textContent = "🤣 Cake Devoured!";
+            toast(cakeMessage);
+          }
+        }
+
         if (cakeState === "cutting") {
           cutT += 0.0095;
           if (cutT > 0.22 && !cutSparkFired1) {
@@ -4067,6 +4087,17 @@
         cCtx.strokeStyle = "#f2c155";
         cCtx.lineWidth = 3;
         cCtx.stroke();
+
+        const eatProgress = cakeState === "eating" ? cakeEatT : cakeState === "eaten" ? 1 : 0;
+        cCtx.save();
+        if (eatProgress > 0) {
+          const cakeScale = Math.max(0.001, 1 - eatProgress);
+          cCtx.globalAlpha = 1 - eatProgress;
+          cCtx.translate(cx, 258 - eatProgress * 20);
+          cCtx.rotate(eatProgress * 0.16);
+          cCtx.scale(cakeScale, cakeScale);
+          cCtx.translate(-cx, -258);
+        }
 
         // ---------- BOTTOM TIER ----------
         const bTop = 248, bBot = 338, bRx = 142, bRy = 35;
@@ -4259,6 +4290,7 @@
           const fy = 312 + dip * 54;
           drawFork(cCtx, fx, fy, -0.35 - dip * 0.12, biteT > 0.52);
         }
+        cCtx.restore();
 
         godOfferings = godOfferings.filter((g) => g.life > 0.02);
         for (const g of godOfferings) {
@@ -4365,19 +4397,32 @@
       });
 
       $("#feedBtn").addEventListener("click", (e) => {
-        SFX.chime();
-        burst(e.clientX, e.clientY, 55);
-        ["🍰", "👑", "💖", "✨"].forEach((ic, idx) => {
-          godOfferings.push({ x: 478 + (idx - 1.5) * 26, y: 355, icon: ic, ph: idx * 1.3, life: 1 });
+        if (cakeState !== "sliced" && cakeState !== "bitten") return;
+        ateBeforeBite = cakeState === "sliced";
+        cakeState = "eating";
+        cakeEatT = 0;
+        biteT = -1;
+        if (ateBeforeBite) {
+          $("#biteBtn").disabled = true;
+          $("#biteBtn").textContent = "😅 Too late! The cake's gone!";
+        }
+        $("#feedBtn").disabled = true;
+        $("#feedBtn").textContent = "😋 Eating the whole cake...";
+        $("#cakeStepPill").textContent = "Step 4 · Feed Me the Whole Cake";
+        $("#cakeReaction").textContent = "Nom nom nom... one slice wasn't enough! 🤤";
+        const bounds = $("#feedBtn").getBoundingClientRect();
+        burst(e.clientX || bounds.left + bounds.width / 2, e.clientY || bounds.top + bounds.height / 2, 55);
+        ["🍰", "😋", "🤣", "😂", "✨"].forEach((ic, idx) => {
+          godOfferings.push({ x: 478 + (idx - 2) * 26, y: 355, icon: ic, ph: idx * 1.3, life: 1 });
         });
-        $("#cakeReaction").textContent = CONFIG.cakeText.fedGod;
-        toast("I eat a lotttt, Can't get full in one slice 🤣✨");
       });
 
       $("#relightBtn").addEventListener("click", () => {
         cakeState = "lit";
         cutT = 0;
         biteT = -1;
+        cakeEatT = 0;
+        ateBeforeBite = false;
         hasBiteMark = false;
         $("#cakeStepPill").textContent = "Step 1 · Blow Out the 19 Candles";
         $("#cakeReaction").textContent = CONFIG.cakeText.lit;
@@ -4389,6 +4434,8 @@
         $("#biteBtn").disabled = false;
         $("#biteBtn").textContent = "🍰 Take Your Birthday Bite";
         $("#feedBtn").style.display = "none";
+        $("#feedBtn").disabled = false;
+        $("#feedBtn").textContent = "😋 Feed Me (I'm Hungry, Waiting 🥹)";
         $("#relightBtn").style.display = "none";
         SFX.chime();
       });
