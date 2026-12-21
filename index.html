@@ -1756,7 +1756,7 @@
       isolation: isolate;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      width: min(100%, 560px);
+      width: 100%;
       margin: 18px auto 0;
     }
 
@@ -1782,7 +1782,7 @@
 
     .voucher-nav {
       display: flex;
-      width: min(100%, 560px);
+      width: 100%;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
@@ -1809,7 +1809,7 @@
       color: var(--fg);
       border: 2px dashed var(--pink);
       border-radius: 18px;
-      padding: 18px 18px 16px;
+      padding: 14px 14px 12px;
       cursor: pointer;
       transition: transform 0.18s ease, opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       overflow: hidden;
@@ -1856,9 +1856,9 @@
 
     .voucher-request-form {
       display: grid;
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 12px;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 9px;
       border-top: 1px solid var(--line);
     }
 
@@ -1875,14 +1875,14 @@
       min-width: 0;
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 8px 10px;
       background: var(--surface-strong);
       color: var(--fg);
       font: inherit;
     }
 
     .voucher-request-form textarea {
-      min-height: 82px;
+      min-height: 60px;
       resize: vertical;
     }
 
@@ -4828,7 +4828,11 @@
           const scale = Math.min(window.devicePixelRatio || 1, 2);
           scratchLayer.width = Math.max(1, Math.round(bounds.width * scale));
           scratchLayer.height = Math.max(1, Math.round(bounds.height * scale));
-          const ctx = scratchLayer.getContext("2d", { willReadFrequently: true });
+          const ctx = scratchLayer.getContext("2d");
+          const progressCanvas = document.createElement("canvas");
+          progressCanvas.width = 48;
+          progressCanvas.height = 48;
+          const progressCtx = progressCanvas.getContext("2d", { willReadFrequently: true });
           const width = bounds.width;
           const height = bounds.height;
           ctx.scale(scale, scale);
@@ -4862,23 +4866,24 @@
           let scratching = false;
           let scratchCount = 0;
           function eraseAt(e) {
-            const rect = scratchLayer.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
+            const x = e.clientX - bounds.left;
+            const y = e.clientY - bounds.top;
             ctx.globalCompositeOperation = "destination-out";
             ctx.beginPath();
-            ctx.arc(x, y, 26, 0, Math.PI * 2);
+            ctx.arc(x, y, 34, 0, Math.PI * 2);
             ctx.fill();
             scratchCount++;
-            if (scratchCount % 8 === 0) checkScratchProgress(e);
+            if (scratchCount % 12 === 0) checkScratchProgress(e);
           }
           function checkScratchProgress(e) {
-            const pixels = ctx.getImageData(0, 0, scratchLayer.width, scratchLayer.height).data;
+            progressCtx.clearRect(0, 0, progressCanvas.width, progressCanvas.height);
+            progressCtx.drawImage(scratchLayer, 0, 0, progressCanvas.width, progressCanvas.height);
+            const pixels = progressCtx.getImageData(0, 0, progressCanvas.width, progressCanvas.height).data;
             let cleared = 0;
             for (let alpha = 3; alpha < pixels.length; alpha += 4) {
               if (pixels[alpha] < 32) cleared++;
             }
-            if (cleared / (pixels.length / 4) >= 0.42) revealVoucher(e);
+            if (cleared / (pixels.length / 4) >= 0.28) revealVoucher(e);
           }
 
           scratchLayer.addEventListener("pointerdown", (e) => {
