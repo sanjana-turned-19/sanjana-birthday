@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="night">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Happy 19th Birthday, Sanjana 🪷</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
   <style>
     /* =====================================================================
        SANJANA'S 19TH BIRTHDAY — MAGICAL AURORA & PINK LOTUS EDITION
@@ -54,8 +57,15 @@
       --shadow: 0 18px 46px rgba(184, 31, 92, 0.13);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       padding: 0;
@@ -98,6 +108,7 @@
       filter: blur(42px);
       animation: auroraDrift 18s ease-in-out infinite alternate;
     }
+
     html[data-theme="dawn"] .aurora {
       opacity: 0.6;
       background:
@@ -105,22 +116,38 @@
         radial-gradient(42% 34% at 80% 20%, rgba(255, 215, 140, 0.3), transparent 72%),
         radial-gradient(44% 34% at 50% 85%, rgba(140, 232, 195, 0.2), transparent 72%);
     }
+
     @keyframes auroraDrift {
-      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
-      50% { transform: translate3d(2%, 2%, 0) scale(1.06); }
-      100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
+      0% {
+        transform: translate3d(-2%, -1%, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(2%, 2%, 0) scale(1.06);
+      }
+
+      100% {
+        transform: translate3d(-1%, 3%, 0) scale(1.02);
+      }
     }
 
     /* Ambient Starfield, Shooting Stars, Lanterns, Petals & Confetti */
-    #skyCanvas, #fxCanvas {
+    #skyCanvas,
+    #fxCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
     }
-    #skyCanvas { z-index: 1; }
-    #fxCanvas { z-index: 80; }
+
+    #skyCanvas {
+      z-index: 1;
+    }
+
+    #fxCanvas {
+      z-index: 80;
+    }
 
     /* Twinkling Fairy Lights along top */
     .fairy-wrap {
@@ -133,19 +160,46 @@
       pointer-events: none;
       transition: opacity 0.45s ease;
     }
-    .fairy-wrap.off { opacity: 0; }
-    .fairy-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+    .fairy-wrap.off {
+      opacity: 0;
+    }
+
+    .fairy-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
     .bulb-glow {
       animation: bulbPulse 2.4s ease-in-out infinite alternate;
       transform-box: fill-box;
       transform-origin: center;
     }
-    .bulb-glow:nth-child(3n+1) { animation-delay: 0s; }
-    .bulb-glow:nth-child(3n+2) { animation-delay: 0.8s; }
-    .bulb-glow:nth-child(3n+3) { animation-delay: 1.6s; }
+
+    .bulb-glow:nth-child(3n+1) {
+      animation-delay: 0s;
+    }
+
+    .bulb-glow:nth-child(3n+2) {
+      animation-delay: 0.8s;
+    }
+
+    .bulb-glow:nth-child(3n+3) {
+      animation-delay: 1.6s;
+    }
+
     @keyframes bulbPulse {
-      0% { opacity: 0.45; transform: scale(0.86); }
-      100% { opacity: 1; transform: scale(1.18); }
+      0% {
+        opacity: 0.45;
+        transform: scale(0.86);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1.18);
+      }
     }
 
     /* Floating Adaptive Controls */
@@ -164,6 +218,7 @@
       -webkit-backdrop-filter: blur(16px);
       box-shadow: var(--shadow);
     }
+
     .ctrl-btn {
       min-width: 40px;
       height: 40px;
@@ -182,9 +237,18 @@
       gap: 6px;
       transition: background 0.2s ease, transform 0.16s ease;
     }
-    .ctrl-btn .ctrl-label { display: none; }
-    .ctrl-btn:active { transform: scale(0.93); }
-    .ctrl-btn.active { background: rgba(255, 110, 169, 0.24); }
+
+    .ctrl-btn .ctrl-label {
+      display: none;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.93);
+    }
+
+    .ctrl-btn.active {
+      background: rgba(255, 110, 169, 0.24);
+    }
 
     /* Midnight Curtain Entrance */
     #entrance {
@@ -204,11 +268,13 @@
       transition: opacity 0.9s ease, transform 0.9s ease;
       overflow-y: auto;
     }
+
     #entrance.opened {
       opacity: 0;
       transform: scale(1.06);
       pointer-events: none;
     }
+
     .entrance-lotus {
       width: clamp(92px, 17vw, 128px);
       height: auto;
@@ -216,10 +282,19 @@
       animation: floatSoft 3.4s ease-in-out infinite;
       filter: drop-shadow(0 0 32px rgba(255, 110, 169, 0.72));
     }
+
     @keyframes floatSoft {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-11px) scale(1.03); }
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-11px) scale(1.03);
+      }
     }
+
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -234,6 +309,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
     }
+
     #entrance h1 {
       font-family: var(--font-display);
       font-size: clamp(2.2rem, 7.2vw, 4.2rem);
@@ -243,7 +319,12 @@
       margin: 14px 0 10px;
       text-shadow: 0 8px 30px rgba(255, 110, 169, 0.35);
     }
-    #entrance h1 em { color: var(--pink); font-style: italic; }
+
+    #entrance h1 em {
+      color: var(--pink);
+      font-style: italic;
+    }
+
     #entrance p {
       font-family: var(--font-hand);
       font-size: clamp(1.42rem, 3.8vw, 2rem);
@@ -272,14 +353,25 @@
       user-select: none;
       transition: transform 0.18s cubic-bezier(0.2, 1.3, 0.4, 1), box-shadow 0.25s ease, opacity 0.2s ease;
     }
-    .btn:active { transform: scale(0.95); }
-    .btn:disabled { opacity: 0.56; cursor: not-allowed; transform: none !important; }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn:disabled {
+      opacity: 0.56;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, #ff82b8, #d63375);
       color: #fff;
       box-shadow: 0 12px 32px var(--glow);
     }
-    .btn-primary::after, .btn-gold::after {
+
+    .btn-primary::after,
+    .btn-gold::after {
       content: "";
       position: absolute;
       top: 0;
@@ -289,25 +381,50 @@
       background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.36), transparent);
       animation: btnShimmer 4.2s ease-in-out infinite;
     }
+
     @keyframes btnShimmer {
-      0%, 62% { left: -120%; }
-      100% { left: 160%; }
+
+      0%,
+      62% {
+        left: -120%;
+      }
+
+      100% {
+        left: 160%;
+      }
     }
+
     .btn-gold {
       background: linear-gradient(135deg, #ffe59c, #eba123);
       color: #2c122a;
       box-shadow: 0 12px 28px rgba(255, 212, 112, 0.34);
     }
+
     .btn-soft {
       background: var(--surface-strong);
       color: var(--fg);
       border: 1px solid var(--line);
     }
+
     @media (hover: hover) {
-      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px var(--glow); }
-      .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(255, 212, 112, 0.46); }
-      .btn-soft:hover { transform: translateY(-2px); border-color: var(--pink); }
-      .ctrl-btn:hover { background: rgba(255, 110, 169, 0.16); }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 38px var(--glow);
+      }
+
+      .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 34px rgba(255, 212, 112, 0.46);
+      }
+
+      .btn-soft:hover {
+        transform: translateY(-2px);
+        border-color: var(--pink);
+      }
+
+      .ctrl-btn:hover {
+        background: rgba(255, 110, 169, 0.16);
+      }
     }
 
     /* Main Container */
@@ -328,7 +445,11 @@
       transform: translateY(26px) scale(0.985);
       transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
 
     /* Elevated Glassmorphic Cards with Soft Top Rim Highlight */
     .card {
@@ -342,8 +463,11 @@
       box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       transition: border-color 0.3s ease;
     }
+
     @media (hover: hover) {
-      .card:hover { border-color: var(--line-bright); }
+      .card:hover {
+        border-color: var(--line-bright);
+      }
     }
 
     h2 {
@@ -354,13 +478,23 @@
       margin: 10px 0 10px;
       text-wrap: balance;
     }
-    h2 em, h1 em {
+
+    h2 em,
+    h1 em {
       color: var(--pink);
       font-style: italic;
       text-shadow: 0 0 24px rgba(255, 110, 169, 0.28);
     }
-    .lead { color: var(--muted); max-width: 54ch; margin: 0; }
-    .hand { font-family: var(--font-hand); }
+
+    .lead {
+      color: var(--muted);
+      max-width: 54ch;
+      margin: 0;
+    }
+
+    .hand {
+      font-family: var(--font-hand);
+    }
 
     .hearts-pulse {
       display: inline-block;
@@ -368,11 +502,25 @@
       margin: 4px auto;
       animation: heartBeat 2s ease-in-out infinite;
     }
+
     @keyframes heartBeat {
-      0%, 100% { transform: scale(1); }
-      18% { transform: scale(1.1); }
-      32% { transform: scale(1); }
-      46% { transform: scale(1.07); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      18% {
+        transform: scale(1.1);
+      }
+
+      32% {
+        transform: scale(1);
+      }
+
+      46% {
+        transform: scale(1.07);
+      }
     }
 
     /* =====================================================================
@@ -385,11 +533,13 @@
       align-items: center;
       text-align: center;
     }
+
     .hero-copy {
       display: flex;
       flex-direction: column;
       align-items: center;
     }
+
     .hero h1 {
       font-family: var(--font-display);
       font-size: clamp(2.45rem, 7.5vw, 4.5rem);
@@ -397,6 +547,7 @@
       line-height: 1.05;
       margin: 14px 0 10px;
     }
+
     .hero-tag {
       font-family: var(--font-hand);
       font-size: clamp(1.48rem, 3.5vw, 2.08rem);
@@ -405,6 +556,7 @@
       line-height: 1.28;
       margin: 0 0 16px;
     }
+
     .pond-stage {
       position: relative;
       width: 100%;
@@ -419,13 +571,24 @@
       box-shadow: var(--shadow), 0 0 38px rgba(255, 110, 169, 0.14);
       transition: transform 0.25s ease, box-shadow 0.3s ease;
     }
+
     @media (hover: hover) {
-      .pond-stage:hover { transform: translateY(-2px); box-shadow: var(--shadow), 0 0 48px rgba(255, 110, 169, 0.24); }
+      .pond-stage:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow), 0 0 48px rgba(255, 110, 169, 0.24);
+      }
     }
+
     html[data-theme="dawn"] .pond-stage {
       background: radial-gradient(circle at 50% 44%, rgba(255, 175, 212, 0.35), rgba(255, 232, 244, 0.85) 78%);
     }
-    #lotusCanvas { width: 100%; height: 100%; display: block; }
+
+    #lotusCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     .pond-hint {
       position: absolute;
       bottom: 12px;
@@ -441,6 +604,7 @@
       pointer-events: none;
       white-space: nowrap;
     }
+
     .wish-box {
       width: 100%;
       max-width: 540px;
@@ -457,7 +621,12 @@
       place-items: center;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .wish-box.pop { transform: scale(1.025); border-color: var(--pink); }
+
+    .wish-box.pop {
+      transform: scale(1.025);
+      border-color: var(--pink);
+    }
+
     .scroll-cue {
       margin-top: 14px;
       display: inline-flex;
@@ -469,8 +638,22 @@
       text-decoration: none;
       animation: bounceCue 2.6s ease-in-out infinite;
     }
-    @keyframes bounceCue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
-    .scroll-cue:hover { color: var(--pink); }
+
+    @keyframes bounceCue {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(4px);
+      }
+    }
+
+    .scroll-cue:hover {
+      color: var(--pink);
+    }
 
     /* =====================================================================
        CHAPTER 2: SHOWSTOPPER CAKE CEREMONY
@@ -482,6 +665,7 @@
       align-items: center;
       text-align: center;
     }
+
     .cake-canvas-wrap {
       position: relative;
       width: 100%;
@@ -494,10 +678,17 @@
       background: radial-gradient(circle at 50% 44%, rgba(255, 195, 120, 0.13), rgba(12, 6, 24, 0.82) 76%);
       box-shadow: inset 0 0 46px rgba(255, 110, 169, 0.1), var(--shadow);
     }
+
     html[data-theme="dawn"] .cake-canvas-wrap {
       background: radial-gradient(circle at 50% 46%, rgba(255, 226, 240, 0.85), rgba(252, 218, 234, 0.92) 78%);
     }
-    #cakeCanvas { width: 100%; height: 100%; display: block; }
+
+    #cakeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     .cake-step-pill {
       position: absolute;
       top: 12px;
@@ -512,11 +703,13 @@
       letter-spacing: 0.05em;
       backdrop-filter: blur(8px);
     }
+
     .cake-panel {
       display: flex;
       flex-direction: column;
       align-items: center;
     }
+
     .mic-meter {
       display: none;
       align-items: center;
@@ -526,9 +719,26 @@
       max-width: 280px;
       margin: 12px 0 0;
     }
-    .mic-meter.show { display: flex; }
-    .mic-track { flex: 1; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
-    .mic-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--leaf), var(--gold), var(--pink)); transition: width 0.06s; }
+
+    .mic-meter.show {
+      display: flex;
+    }
+
+    .mic-track {
+      flex: 1;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .mic-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--leaf), var(--gold), var(--pink));
+      transition: width 0.06s;
+    }
+
     .cake-reaction {
       font-family: var(--font-hand);
       font-size: clamp(1.45rem, 3.2vw, 1.88rem);
@@ -543,7 +753,11 @@
       border: 1px solid var(--line);
       width: 100%;
     }
-    html[data-theme="dawn"] .cake-reaction { color: var(--pink-deep); }
+
+    html[data-theme="dawn"] .cake-reaction {
+      color: var(--pink-deep);
+    }
+
     .btn-row {
       display: flex;
       flex-wrap: wrap;
@@ -556,11 +770,45 @@
     /* =====================================================================
        CHAPTER 3: DISTANCE BRIDGE & OPTIONAL PHOTOS
        ===================================================================== */
-    .dist-card { text-align: center; }
-    .dist-svg { width: min(100%, 480px); display: block; margin: 14px auto 8px; overflow: visible; }
-    .dist-arc { fill: none; stroke: var(--pink); stroke-width: 2.5; stroke-dasharray: 5 8; stroke-linecap: round; }
-    .dist-halo { fill: var(--pink); opacity: 0.25; animation: ringPulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-    @keyframes ringPulse { from { transform: scale(0.7); opacity: 0.6; } to { transform: scale(2.3); opacity: 0; } }
+    .dist-card {
+      text-align: center;
+    }
+
+    .dist-svg {
+      width: min(100%, 480px);
+      display: block;
+      margin: 14px auto 8px;
+      overflow: visible;
+    }
+
+    .dist-arc {
+      fill: none;
+      stroke: var(--pink);
+      stroke-width: 2.5;
+      stroke-dasharray: 5 8;
+      stroke-linecap: round;
+    }
+
+    .dist-halo {
+      fill: var(--pink);
+      opacity: 0.25;
+      animation: ringPulse 2.4s ease-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes ringPulse {
+      from {
+        transform: scale(0.7);
+        opacity: 0.6;
+      }
+
+      to {
+        transform: scale(2.3);
+        opacity: 0;
+      }
+    }
+
     .polaroids {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
@@ -568,6 +816,7 @@
       gap: 22px;
       margin-top: 22px;
     }
+
     .polaroid {
       background: var(--paper);
       color: var(--paper-fg);
@@ -578,15 +827,62 @@
       transition: transform 0.25s ease;
       margin: 0;
     }
-    .polaroid:nth-child(even) { transform: rotate(1.6deg); }
-    @media (hover: hover) { .polaroid:hover { transform: rotate(0) scale(1.03); } }
-    .polaroid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; display: block; }
-    .polaroid figcaption { font-family: var(--font-hand); font-size: 1.55rem; margin-top: 10px; line-height: 1.2; }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(1.6deg);
+    }
+
+    @media (hover: hover) {
+      .polaroid:hover {
+        transform: rotate(0) scale(1.03);
+      }
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .polaroid figcaption {
+      font-family: var(--font-hand);
+      font-size: 1.55rem;
+      margin-top: 10px;
+      line-height: 1.2;
+    }
 
     /* =====================================================================
        CHAPTER 4: WAX-SEALED EMOTIONAL LETTER
        ===================================================================== */
-    .letter-shell { max-width: 760px; margin: 0 auto; }
+    .letter-feature {
+      border-color: rgba(255, 110, 169, 0.72);
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 110, 169, 0.2), transparent 58%), var(--surface);
+      box-shadow: var(--shadow), 0 0 44px rgba(255, 110, 169, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .letter-feature::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pink), var(--gold), var(--pink), transparent);
+      box-shadow: 0 0 18px rgba(255, 110, 169, 0.7);
+    }
+
+    .letter-feature h2 {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      text-shadow: 0 0 24px var(--glow);
+    }
+
+    .letter-shell {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
     .seal-box {
       text-align: center;
       padding: clamp(32px, 5vw, 48px) 20px;
@@ -597,20 +893,38 @@
       margin-top: 16px;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
     }
-    @media (hover: hover) { .seal-box:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(255, 110, 169, 0.2); } }
+
+    @media (hover: hover) {
+      .seal-box:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 36px rgba(255, 110, 169, 0.2);
+      }
+    }
+
     .wax-seal {
       width: 88px;
       height: 88px;
       border-radius: 50%;
       margin: 0 auto 14px;
       background: radial-gradient(circle at 32% 30%, #ff8aba, #b51857 78%);
-      box-shadow: 0 12px 32px rgba(214, 51, 117, 0.56), inset 0 2px 6px rgba(255,255,255,0.38);
+      box-shadow: 0 12px 32px rgba(214, 51, 117, 0.56), inset 0 2px 6px rgba(255, 255, 255, 0.38);
       display: grid;
       place-items: center;
       font-size: 2.35rem;
       animation: sealBeat 2.4s ease-in-out infinite;
     }
-    @keyframes sealBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+    @keyframes sealBeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.08);
+      }
+    }
 
     .letter-paper {
       display: none;
@@ -621,22 +935,37 @@
       padding: calc(var(--rule-h) * 0.9) clamp(20px, 5vw, 48px) calc(var(--rule-h) * 1.1);
       border: 1px solid var(--paper-line);
       box-shadow: var(--shadow), 0 0 36px rgba(255, 140, 190, 0.16);
-      background-image: repeating-linear-gradient(
-        transparent 0,
-        transparent calc(var(--rule-h) - 1px),
-        var(--paper-line) calc(var(--rule-h) - 1px),
-        var(--paper-line) var(--rule-h)
-      );
+      background-image: repeating-linear-gradient(transparent 0,
+          transparent calc(var(--rule-h) - 1px),
+          var(--paper-line) calc(var(--rule-h) - 1px),
+          var(--paper-line) var(--rule-h));
       background-position: 0 calc(var(--rule-h) * 0.9);
     }
-    .letter-paper.open { display: block; animation: unfold 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    @keyframes unfold { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .letter-paper.open {
+      display: block;
+      animation: unfold 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes unfold {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     .letter-paper p {
       font-family: var(--font-hand);
       font-size: clamp(1.42rem, 2.4vw, 1.85rem);
       line-height: var(--rule-h);
       margin: 0 0 var(--rule-h);
     }
+
     .letter-sign {
       font-family: var(--font-hand);
       font-size: clamp(1.85rem, 3.2vw, 2.25rem);
@@ -645,6 +974,7 @@
       line-height: var(--rule-h);
       margin: 0;
     }
+
     .voice-player {
       display: none;
       align-items: center;
@@ -655,8 +985,15 @@
       background: #ffeaf3;
       border: 1px solid #f4bfd6;
     }
-    .voice-player.show { display: flex; }
-    .voice-player audio { width: 100%; height: 36px; }
+
+    .voice-player.show {
+      display: flex;
+    }
+
+    .voice-player audio {
+      width: 100%;
+      height: 36px;
+    }
 
     /* =====================================================================
        CHAPTER 5: LITTLE THINGS YOU LOVE
@@ -667,6 +1004,7 @@
       gap: 18px;
       margin-top: 20px;
     }
+
     .mini-box {
       background: rgba(255, 110, 169, 0.08);
       border: 1px solid var(--line);
@@ -677,17 +1015,20 @@
       flex-direction: column;
       justify-content: space-between;
     }
+
     .mini-box h3 {
       font-family: var(--font-display);
       font-size: 1.32rem;
       margin: 0 0 4px;
     }
+
     .plush-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin: 16px 0 12px;
     }
+
     .plush-btn {
       background: var(--surface-strong);
       border: 1px solid var(--line);
@@ -697,45 +1038,202 @@
       cursor: pointer;
       transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.4, 1), border-color 0.2s ease;
     }
-    @media (hover: hover) { .plush-btn:hover { border-color: var(--pink); transform: translateY(-2px); } }
-    .plush-btn.squish { transform: scale(1.22, 0.75) !important; }
-    .plush-btn .em { font-size: clamp(2rem, 4vw, 2.5rem); display: block; line-height: 1.1; }
-    .plush-btn .lb { font-size: 0.74rem; font-weight: 800; display: block; margin-top: 6px; color: var(--muted); }
+
+    @media (hover: hover) {
+      .plush-btn:hover {
+        border-color: var(--pink);
+        transform: translateY(-2px);
+      }
+    }
+
+    .plush-btn.squish {
+      transform: scale(1.22, 0.75) !important;
+    }
+
+    .plush-btn .em {
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .plush-btn .lb {
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
     /* Plushies: SVG stuffed toys that breathe, blink, hug and send hearts */
-    .plush-btn { position: relative; padding: 12px 6px 10px; }
-    .plush-btn .pl-wrap { display: block; width: 100%; max-width: 92px; height: auto; margin: 0 auto; overflow: visible; transform-origin: 50% 100%; }
-    .plush-btn:active .pl-wrap { transform: scale(1.1, 0.88); transition: transform 0.08s ease; }
-    .pl-all { transform-origin: 50px 104px; animation: plBreathe 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
-    .pl-all .arm { transition: transform 0.28s cubic-bezier(0.3, 1.5, 0.5, 1); }
-    .arm-l { transform-origin: 31px 62px; }
-    .arm-r { transform-origin: 69px 62px; }
-    .eye { transform-box: fill-box; transform-origin: center; animation: plBlink 1.4s infinite; animation-delay: var(--d, 0s); }
-    .eye-h { opacity: 0; }
-    .cheek { opacity: 0.45; transition: opacity 0.2s ease; }
-    .plush-btn.hug .arm-l { transform: rotate(-58deg); }
-    .plush-btn.hug .arm-r { transform: rotate(58deg); }
-    .plush-btn.hug .eye { opacity: 0; animation: none; }
-    .plush-btn.hug .eye-h { opacity: 1; }
-    .plush-btn.hug .cheek { opacity: 0.9; }
-    .plush-btn.hug .pl-wrap { animation: plushSquish 0.8s cubic-bezier(0.3, 1.4, 0.5, 1); }
-    .plush-heart { position: absolute; top: 28%; pointer-events: none; font-size: 1.1rem; animation: plHeart 1.1s ease-out both; }
-    .plush-count { margin: 2px 0 0; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
-    @keyframes plBreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.03); } }
-    @keyframes plBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+    .plush-btn {
+      position: relative;
+      padding: 12px 6px 10px;
+    }
+
+    .plush-btn .pl-wrap {
+      display: block;
+      width: 100%;
+      max-width: 92px;
+      height: auto;
+      margin: 0 auto;
+      overflow: visible;
+      transform-origin: 50% 100%;
+    }
+
+    .plush-btn:active .pl-wrap {
+      transform: scale(1.1, 0.88);
+      transition: transform 0.08s ease;
+    }
+
+    .pl-all {
+      transform-origin: 50px 104px;
+      animation: plBreathe 4.2s ease-in-out infinite;
+      animation-delay: var(--d, 0s);
+    }
+
+    .pl-all .arm {
+      transition: transform 0.28s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    .arm-l {
+      transform-origin: 31px 62px;
+    }
+
+    .arm-r {
+      transform-origin: 69px 62px;
+    }
+
+    .eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: plBlink 1.4s infinite;
+      animation-delay: var(--d, 0s);
+    }
+
+    .eye-h {
+      opacity: 0;
+    }
+
+    .cheek {
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+
+    .plush-btn.hug .arm-l {
+      transform: rotate(-58deg);
+    }
+
+    .plush-btn.hug .arm-r {
+      transform: rotate(58deg);
+    }
+
+    .plush-btn.hug .eye {
+      opacity: 0;
+      animation: none;
+    }
+
+    .plush-btn.hug .eye-h {
+      opacity: 1;
+    }
+
+    .plush-btn.hug .cheek {
+      opacity: 0.9;
+    }
+
+    .plush-btn.hug .pl-wrap {
+      animation: plushSquish 0.8s cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
+
+    .plush-heart {
+      position: absolute;
+      top: 28%;
+      pointer-events: none;
+      font-size: 1.1rem;
+      animation: plHeart 1.1s ease-out both;
+    }
+
+    .plush-count {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    @keyframes plBreathe {
+
+      0%,
+      100% {
+        transform: scale(1, 1);
+      }
+
+      50% {
+        transform: scale(1.015, 1.03);
+      }
+    }
+
+    @keyframes plBlink {
+
+      0%,
+      93%,
+      100% {
+        transform: scaleY(1);
+      }
+
+      96% {
+        transform: scaleY(0.1);
+      }
+    }
+
     @keyframes plushSquish {
-      0% { transform: scale(1); }
-      18% { transform: scale(1.22, 0.76); }
-      38% { transform: scale(0.9, 1.12) translateY(-6px); }
-      58% { transform: scale(1.06, 0.95); }
-      78% { transform: scale(0.98, 1.02); }
-      100% { transform: scale(1); }
+      0% {
+        transform: scale(1);
+      }
+
+      18% {
+        transform: scale(1.22, 0.76);
+      }
+
+      38% {
+        transform: scale(0.9, 1.12) translateY(-6px);
+      }
+
+      58% {
+        transform: scale(1.06, 0.95);
+      }
+
+      78% {
+        transform: scale(0.98, 1.02);
+      }
+
+      100% {
+        transform: scale(1);
+      }
     }
+
     @keyframes plHeart {
-      0% { transform: translate(-50%, 0) scale(0.4); opacity: 0; }
-      15% { opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--dx)), -78px) scale(1.15) rotate(var(--r)); opacity: 0; }
+      0% {
+        transform: translate(-50%, 0) scale(0.4);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(calc(-50% + var(--dx)), -78px) scale(1.15) rotate(var(--r));
+        opacity: 0;
+      }
     }
-    @media (prefers-reduced-motion: reduce) { .pl-all, .eye { animation: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .pl-all,
+      .eye {
+        animation: none;
+      }
+    }
+
     .plush-note {
       font-family: var(--font-hand);
       font-size: 1.44rem;
@@ -745,7 +1243,6 @@
       margin: 4px 0 0;
     }
 
-    
     /* =====================================================================
        BIRTHDAY FUN ZONE: WHEEL, CATCH GAME, RUNAWAY 'NO' & POPPABLE BALLOONS
        ===================================================================== */
@@ -755,9 +1252,14 @@
       gap: 20px;
       margin-top: 20px;
     }
+
     @media (min-width: 780px) {
-      .fun-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
+      .fun-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
     }
+
     .fun-box {
       background: rgba(255, 110, 169, 0.08);
       border: 1px solid var(--line);
@@ -770,6 +1272,7 @@
       justify-content: space-between;
       gap: 12px;
     }
+
     .fun-box h3 {
       font-family: var(--font-display);
       font-size: 1.38rem;
@@ -785,6 +1288,7 @@
       place-items: center;
       margin: 6px auto 2px;
     }
+
     .wheel-pointer {
       position: absolute;
       top: -10px;
@@ -798,12 +1302,14 @@
       border-top: 24px solid var(--gold);
       filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
     }
+
     #wheelCanvas {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(255, 110, 169, 0.25);
     }
+
     .wheel-result {
       font-family: var(--font-hand);
       font-size: 1.48rem;
@@ -812,7 +1318,10 @@
       line-height: 1.25;
       margin: 0;
     }
-    html[data-theme="dawn"] .wheel-result { color: var(--pink-deep); }
+
+    html[data-theme="dawn"] .wheel-result {
+      color: var(--pink-deep);
+    }
 
     /* Catch the Treats Arcade Mini-Game */
     .game-hud {
@@ -827,6 +1336,7 @@
       font-size: 0.88rem;
       font-weight: 800;
     }
+
     .game-arena {
       position: relative;
       width: 100%;
@@ -838,9 +1348,11 @@
       touch-action: manipulation;
       user-select: none;
     }
+
     html[data-theme="dawn"] .game-arena {
       background: radial-gradient(circle at 50% 30%, rgba(255, 185, 218, 0.35), rgba(255, 240, 247, 0.92) 80%);
     }
+
     .game-overlay {
       position: absolute;
       inset: 0;
@@ -855,8 +1367,15 @@
       z-index: 4;
       text-align: center;
     }
-    html[data-theme="dawn"] .game-overlay { background: rgba(255, 240, 248, 0.78); }
-    .game-overlay.hidden { display: none; }
+
+    html[data-theme="dawn"] .game-overlay {
+      background: rgba(255, 240, 248, 0.78);
+    }
+
+    .game-overlay.hidden {
+      display: none;
+    }
+
     .fall-item {
       position: absolute;
       top: -48px;
@@ -870,7 +1389,11 @@
       filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
       transition: transform 0.1s ease;
     }
-    .fall-item:active { transform: scale(1.3); }
+
+    .fall-item:active {
+      transform: scale(1.3);
+    }
+
     .pop-score {
       position: absolute;
       font-weight: 900;
@@ -881,9 +1404,17 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
       animation: floatScore 0.7s ease-out forwards;
     }
+
     @keyframes floatScore {
-      from { opacity: 1; transform: translateY(0) scale(1); }
-      to { opacity: 0; transform: translateY(-34px) scale(1.25); }
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(-34px) scale(1.25);
+      }
     }
 
     /* Cheeky Runaway "No" Promise Box */
@@ -895,9 +1426,11 @@
       padding: 24px 18px;
       text-align: center;
     }
+
     html[data-theme="dawn"] .promise-box {
       background: radial-gradient(circle at 50% 20%, rgba(255, 185, 218, 0.35), rgba(255, 255, 255, 0.9) 78%);
     }
+
     .promise-arena {
       position: relative;
       height: 132px;
@@ -909,14 +1442,17 @@
       justify-content: center;
       gap: 14px;
     }
+
     #noBtn {
       position: relative;
       transition: left 0.16s cubic-bezier(0.2, 1.3, 0.4, 1), top 0.16s cubic-bezier(0.2, 1.3, 0.4, 1);
     }
+
     #noBtn.runaway {
       position: absolute;
       z-index: 4;
     }
+
     .promise-reply {
       font-family: var(--font-hand);
       font-size: 1.55rem;
@@ -933,6 +1469,7 @@
       pointer-events: none;
       overflow: hidden;
     }
+
     .b-balloon {
       position: fixed;
       bottom: -110px;
@@ -950,6 +1487,7 @@
       box-shadow: inset -8px -10px 16px rgba(0, 0, 0, 0.2), 0 10px 24px rgba(0, 0, 0, 0.28);
       animation: balloonRise linear forwards;
     }
+
     .b-balloon::after {
       content: "";
       position: absolute;
@@ -959,10 +1497,22 @@
       height: 34px;
       background: rgba(255, 255, 255, 0.5);
     }
+
     @keyframes balloonRise {
-      0% { transform: translateY(0) translateX(0) rotate(-4deg); opacity: 0.96; }
-      50% { transform: translateY(-58vh) translateX(18px) rotate(4deg); opacity: 0.96; }
-      100% { transform: translateY(-124vh) translateX(-14px) rotate(-3deg); opacity: 0; }
+      0% {
+        transform: translateY(0) translateX(0) rotate(-4deg);
+        opacity: 0.96;
+      }
+
+      50% {
+        transform: translateY(-58vh) translateX(18px) rotate(4deg);
+        opacity: 0.96;
+      }
+
+      100% {
+        transform: translateY(-124vh) translateX(-14px) rotate(-3deg);
+        opacity: 0;
+      }
     }
 
     /* Ice Cream Cone: SVG waffle cone with glossy, drippy scoops */
@@ -973,6 +1523,7 @@
       justify-content: center;
       align-items: flex-end;
     }
+
     .cone-box::before {
       content: "";
       position: absolute;
@@ -981,6 +1532,7 @@
       background: radial-gradient(closest-side, var(--glow), transparent 72%);
       opacity: 0.6;
     }
+
     #coneSvg {
       position: relative;
       height: 100%;
@@ -989,11 +1541,40 @@
       overflow: visible;
       filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.32));
     }
-    #coneSvg .sc { transform-box: fill-box; transform-origin: 50% 100%; }
-    #coneSvg .sc.new { animation: dropScoop 0.4s cubic-bezier(0.25, 1.45, 0.5, 1); }
-    #coneSvg.melt .sc { animation: scoopMelt 0.55s ease-in forwards; animation-delay: calc(var(--i) * 0.16s); }
-    @keyframes dropScoop { from { transform: translateY(-34px) scale(1.16, 0.84); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
-    @keyframes scoopMelt { to { transform: translateY(24px) scale(1.12, 0.15); opacity: 0; } }
+
+    #coneSvg .sc {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+
+    #coneSvg .sc.new {
+      animation: dropScoop 0.4s cubic-bezier(0.25, 1.45, 0.5, 1);
+    }
+
+    #coneSvg.melt .sc {
+      animation: scoopMelt 0.55s ease-in forwards;
+      animation-delay: calc(var(--i) * 0.16s);
+    }
+
+    @keyframes dropScoop {
+      from {
+        transform: translateY(-34px) scale(1.16, 0.84);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes scoopMelt {
+      to {
+        transform: translateY(24px) scale(1.12, 0.15);
+        opacity: 0;
+      }
+    }
+
     .chip-btn i {
       display: inline-block;
       width: 10px;
@@ -1003,9 +1584,26 @@
       vertical-align: -1px;
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
     }
-    .chip-btn.on { background: rgba(255, 110, 169, 0.24); border-color: var(--pink); }
-    @media (prefers-reduced-motion: reduce) { #coneSvg .sc.new { animation: none; } }
-    .flavors { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 8px; }
+
+    .chip-btn.on {
+      background: rgba(255, 110, 169, 0.24);
+      border-color: var(--pink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #coneSvg .sc.new {
+        animation: none;
+      }
+    }
+
+    .flavors {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
     .chip-btn {
       min-height: 36px;
       padding: 6px 12px;
@@ -1019,8 +1617,16 @@
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.2s ease;
     }
-    .chip-btn:active { transform: scale(0.95); }
-    @media (hover: hover) { .chip-btn:hover { border-color: var(--pink); } }
+
+    .chip-btn:active {
+      transform: scale(0.95);
+    }
+
+    @media (hover: hover) {
+      .chip-btn:hover {
+        border-color: var(--pink);
+      }
+    }
 
     /* Open When Envelopes */
     .env-grid {
@@ -1030,6 +1636,7 @@
       margin-top: 18px;
       align-items: start;
     }
+
     .env {
       background: rgba(255, 110, 169, 0.08);
       border: 1px solid var(--line);
@@ -1037,7 +1644,12 @@
       overflow: hidden;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .env.open { border-color: var(--pink); box-shadow: 0 10px 28px rgba(255, 110, 169, 0.16); }
+
+    .env.open {
+      border-color: var(--pink);
+      box-shadow: 0 10px 28px rgba(255, 110, 169, 0.16);
+    }
+
     .env-btn {
       width: 100%;
       min-height: 54px;
@@ -1055,9 +1667,24 @@
       font-weight: 700;
       font-size: 0.96rem;
     }
-    .env-btn .env-left { display: flex; align-items: center; gap: 11px; }
-    .env-btn .env-arrow { font-size: 0.85rem; color: var(--muted); transition: transform 0.25s ease; }
-    .env.open .env-btn .env-arrow { transform: rotate(180deg); color: var(--pink); }
+
+    .env-btn .env-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .env-btn .env-arrow {
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: transform 0.25s ease;
+    }
+
+    .env.open .env-btn .env-arrow {
+      transform: rotate(180deg);
+      color: var(--pink);
+    }
+
     .env-msg {
       display: none;
       padding: 0 18px 18px;
@@ -1067,10 +1694,13 @@
       color: var(--pink-soft);
       animation: unfold 0.35s ease;
     }
-    .env.open .env-msg { display: block; }
+
+    .env.open .env-msg {
+      display: block;
+    }
 
     /* =====================================================================
-       CHAPTER 6: SOMEDAY MEMORIES & BIRTHDAY VOUCHERS
+       CHAPTER 6: SOMEDAY MEMORIES
        ===================================================================== */
     .reel {
       display: flex;
@@ -1081,6 +1711,7 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
     }
+
     .someday {
       flex: 0 0 76%;
       max-width: 240px;
@@ -1092,17 +1723,24 @@
       text-align: center;
       transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
+
     @media (hover: hover) {
-      .someday:hover { transform: translateY(-5px) rotate(-0.8deg); border-color: var(--pink); box-shadow: 0 14px 32px rgba(255, 110, 169, 0.2); }
+      .someday:hover {
+        transform: translateY(-5px) rotate(-0.8deg);
+        border-color: var(--pink);
+        box-shadow: 0 14px 32px rgba(255, 110, 169, 0.2);
+      }
     }
+
     .someday-icon {
       height: 120px;
       border-radius: 12px;
-      background: linear-gradient(150deg, rgba(255,110,169,0.22), rgba(92,224,168,0.16));
+      background: linear-gradient(150deg, rgba(255, 110, 169, 0.22), rgba(92, 224, 168, 0.16));
       display: grid;
       place-items: center;
       font-size: 3rem;
     }
+
     .swipe-hint {
       font-size: 0.78rem;
       color: var(--muted);
@@ -1110,12 +1748,59 @@
       display: block;
     }
 
+    /* =====================================================================
+       CHAPTER 6.5: BIRTHDAY WISHES
+       ===================================================================== */
     .vouchers {
+      position: relative;
+      isolation: isolate;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 18px;
+      grid-template-columns: minmax(0, 1fr);
+      width: min(100%, 560px);
+      margin: 18px auto 0;
     }
+
+    .vouchers.has-next::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 8px 10px -5px;
+      border: 1px solid var(--pink);
+      border-radius: 18px;
+      background: var(--surface-strong);
+      box-shadow: 0 8px 20px rgba(255, 110, 169, 0.12);
+      transform: rotate(2deg) scale(0.97);
+      pointer-events: none;
+    }
+
+    .voucher-progress {
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    .voucher-nav {
+      display: flex;
+      width: min(100%, 560px);
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px auto 0;
+    }
+
+    .voucher-nav .voucher-prev,
+    .voucher-nav .voucher-next {
+      display: flex;
+      margin: 0;
+    }
+
+    .voucher-prev[hidden],
+    .voucher-next[hidden] {
+      display: none;
+    }
+
     .voucher {
       position: relative;
       text-align: left;
@@ -1131,15 +1816,128 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      touch-action: pan-y;
     }
-    @media (hover: hover) { .voucher:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(255, 110, 169, 0.18); } }
-    .voucher .v-tag { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; color: var(--gold); padding-right: 92px; }
-    .voucher .v-title { font-family: var(--font-display); font-size: 1.12rem; margin: 2px 0; line-height: 1.25; }
-    .voucher .v-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+
+    @media (hover: hover) {
+      .voucher:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(255, 110, 169, 0.18);
+      }
+    }
+
+    .voucher .v-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      padding-right: 92px;
+    }
+
+    .voucher .v-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      margin: 2px 0;
+      line-height: 1.25;
+    }
+
+    .voucher .v-desc {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .voucher-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .voucher-request-form {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .voucher-request-form label {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .voucher-request-form input,
+    .voucher-request-form textarea {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      background: var(--surface-strong);
+      color: var(--fg);
+      font: inherit;
+    }
+
+    .voucher-request-form textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .voucher-request-form input:focus-visible,
+    .voucher-request-form textarea:focus-visible {
+      outline: 2px solid var(--pink);
+      outline-offset: 2px;
+    }
+
+    .voucher-request-form .request-submit,
+    .voucher-whatsapp-link {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .voucher-whatsapp-link[hidden] {
+      display: none;
+    }
+
+    .voucher-request-status {
+      margin: 4px 0 0;
+      color: var(--leaf);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .voucher-request-status:empty {
+      display: none;
+    }
+
+    .voucher-swipe-hint {
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      margin-top: 10px;
+      color: var(--pink);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .voucher.can-advance {
+      cursor: grab;
+    }
+
+    .voucher.can-advance .voucher-swipe-hint {
+      display: flex;
+    }
+
     .voucher .stamp {
       position: absolute;
       top: 12px;
       right: 12px;
+      z-index: 1;
       transform: rotate(-8deg) scale(1.45);
       border: 2px solid var(--leaf);
       background: rgba(18, 10, 28, 0.82);
@@ -1153,14 +1951,119 @@
       pointer-events: none;
       transition: all 0.28s cubic-bezier(0.2, 1.5, 0.4, 1);
     }
-    html[data-theme="dawn"] .voucher .stamp { background: rgba(255, 255, 255, 0.94); }
-    .voucher.used { border-style: solid; border-color: var(--line); opacity: 0.76; }
-    .voucher.used .stamp { opacity: 1; transform: rotate(-8deg) scale(1); }
+
+    .voucher-scratch {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .voucher-scratch:focus-visible {
+      outline: 3px solid var(--pink);
+      outline-offset: -5px;
+    }
+
+    .voucher-scratch.scratched {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    html[data-theme="dawn"] .voucher .stamp {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .voucher.revealed {
+      border-style: solid;
+      border-color: var(--line);
+      opacity: 1;
+      box-shadow: var(--shadow);
+    }
+
+    .voucher.request-ready .stamp {
+      opacity: 1;
+      transform: rotate(-8deg) scale(1);
+    }
+
+    .voucher.is-swiping {
+      cursor: grabbing;
+      transition: none;
+      box-shadow: 0 18px 38px rgba(255, 110, 169, 0.25);
+    }
+
+    .voucher.is-sliding-out {
+      z-index: 1;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      transform: translateX(-120%) rotate(-12deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .voucher.is-sliding-back {
+      z-index: 1;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      transform: translateX(120%) rotate(12deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .voucher.slide-in-from-right {
+      animation: voucher-slide-in 0.28s ease both;
+    }
+
+    .voucher.slide-in-from-left {
+      animation: voucher-slide-in-from-left 0.28s ease both;
+    }
+
+    @keyframes voucher-slide-in {
+      from {
+        transform: translateX(28%) rotate(5deg);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0) rotate(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes voucher-slide-in-from-left {
+      from {
+        transform: translateX(-28%) rotate(-5deg);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0) rotate(0);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .voucher.is-sliding-out,
+      .voucher.is-sliding-back {
+        transition: none;
+      }
+
+      .voucher.slide-in-from-right,
+      .voucher.slide-in-from-left {
+        animation: none;
+      }
+    }
 
     /* =====================================================================
        CHAPTER 7: EMOTIONAL GRAND FINALE
        ===================================================================== */
-    .finale { text-align: center; }
+    .finale {
+      text-align: center;
+    }
+
     .finale-reveal {
       display: none;
       max-width: 680px;
@@ -1171,21 +2074,29 @@
       border: 1px solid var(--pink);
       box-shadow: 0 0 42px rgba(255, 110, 169, 0.22);
     }
+
     html[data-theme="dawn"] .finale-reveal {
       background: radial-gradient(circle at 50% 25%, rgba(255, 190, 220, 0.48), rgba(255, 255, 255, 0.94) 78%);
     }
-    .finale-reveal.show { display: block; animation: unfold 0.7s ease; }
+
+    .finale-reveal.show {
+      display: block;
+      animation: unfold 0.7s ease;
+    }
+
     .finale-reveal p {
       font-family: var(--font-hand);
       font-size: clamp(1.58rem, 3.6vw, 2.25rem);
       line-height: 1.3;
       margin: 0;
     }
+
     .finale-reveal .sub-final {
       color: var(--pink);
       margin-top: 14px;
       font-weight: 700;
     }
+
     .tap-fw-hint {
       margin-top: 16px;
       font-size: 0.82rem;
@@ -1221,19 +2132,41 @@
       max-width: 90vw;
       text-align: center;
     }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     /* =====================================================================
        RESPONSIVE BREAKPOINTS
        ===================================================================== */
     @media (min-width: 680px) {
-      :root { --rule-h: 36px; }
-      .fairy-wrap { height: 54px; }
-      .ctrl-btn { padding: 0 14px; }
-      .ctrl-btn .ctrl-label { display: inline; }
-      .cozy-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
-      .env-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
-      .vouchers { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      :root {
+        --rule-h: 36px;
+      }
+
+      .fairy-wrap {
+        height: 54px;
+      }
+
+      .ctrl-btn {
+        padding: 0 14px;
+      }
+
+      .ctrl-btn .ctrl-label {
+        display: inline;
+      }
+
+      .cozy-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+
+      .env-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
     }
 
     @media (min-width: 920px) {
@@ -1244,19 +2177,41 @@
         min-height: calc(100vh - 180px);
         max-height: 680px;
       }
-      .hero-copy { align-items: flex-start; }
-      .wish-box { text-align: left; place-items: center start; }
-      .pond-stage { max-width: none; }
+
+      .hero-copy {
+        align-items: flex-start;
+      }
+
+      .wish-box {
+        text-align: left;
+        place-items: center start;
+      }
+
+      .pond-stage {
+        max-width: none;
+      }
 
       .cake-layout {
         grid-template-columns: 1.24fr 0.86fr;
         gap: 34px;
         text-align: left;
       }
-      .cake-panel { align-items: flex-start; }
-      .cake-reaction { text-align: left; }
-      .btn-row { justify-content: flex-start; }
-      .mic-meter { justify-content: flex-start; }
+
+      .cake-panel {
+        align-items: flex-start;
+      }
+
+      .cake-reaction {
+        text-align: left;
+      }
+
+      .btn-row {
+        justify-content: flex-start;
+      }
+
+      .mic-meter {
+        justify-content: flex-start;
+      }
 
       .reel {
         display: grid;
@@ -1265,22 +2220,44 @@
         overflow: visible;
         padding: 18px 0 4px;
       }
-      .someday { flex: none; max-width: none; width: 100%; }
-      .swipe-hint { display: none; }
-      .vouchers { grid-template-columns: repeat(3, 1fr); }
+
+      .someday {
+        flex: none;
+        max-width: none;
+        width: 100%;
+      }
+
+      .swipe-hint {
+        display: none;
+      }
     }
 
     @media (max-width: 380px) {
-      .btn { width: 100%; }
-      .plush-row { gap: 7px; }
-      .plush-btn { padding: 11px 4px; }
-      .gate-key-row { flex-direction: column; }
+      .btn {
+        width: 100%;
+      }
+
+      .plush-row {
+        gap: 7px;
+      }
+
+      .plush-btn {
+        padding: 11px 4px;
+      }
+
+      .gate-key-row {
+        flex-direction: column;
+      }
     }
 
     /* =====================================================================
        COUNTDOWN GATE — covers everything until CONFIG.unlockAt
        ===================================================================== */
-    html.gate-locked, html.gate-locked body { overflow: hidden; }
+    html.gate-locked,
+    html.gate-locked body {
+      overflow: hidden;
+    }
+
     #gate {
       position: fixed;
       inset: 0;
@@ -1292,7 +2269,13 @@
       color: #fff3f8;
       transition: opacity 0.9s ease, transform 0.9s ease;
     }
-    #gate.gone { opacity: 0; transform: scale(1.05); pointer-events: none; }
+
+    #gate.gone {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
     #gate::before {
       content: "";
       position: fixed;
@@ -1306,8 +2289,18 @@
       filter: blur(42px);
       animation: auroraDrift 18s ease-in-out infinite alternate;
     }
-    #gate [hidden] { display: none !important; }
-    .gate-in { margin: auto; width: 100%; max-width: 560px; text-align: center; }
+
+    #gate [hidden] {
+      display: none !important;
+    }
+
+    .gate-in {
+      margin: auto;
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+    }
+
     .gate-bud {
       width: clamp(92px, 17vw, 124px);
       height: auto;
@@ -1315,17 +2308,43 @@
       filter: drop-shadow(0 0 30px rgba(255, 110, 169, 0.6));
       animation: floatSoft 3.4s ease-in-out infinite;
     }
+
     .gate-bud .pt {
       transform-origin: 60px 88px;
       opacity: calc(var(--o) * 0.45);
       transition: transform 1.8s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 1.8s ease;
     }
-    .gate-bud .pt-l  { --o: 0.78; transform: rotate(34deg) scale(0.82); }
-    .gate-bud .pt-r  { --o: 0.78; transform: rotate(-34deg) scale(0.82); }
-    .gate-bud .pt-ml { --o: 0.9;  transform: rotate(16deg) scale(0.9); }
-    .gate-bud .pt-mr { --o: 0.9;  transform: rotate(-16deg) scale(0.9); }
-    .gate-bud .pt-c  { --o: 1; opacity: 1; }
-    #gate.ready .gate-bud .pt { transform: none; opacity: var(--o); }
+
+    .gate-bud .pt-l {
+      --o: 0.78;
+      transform: rotate(34deg) scale(0.82);
+    }
+
+    .gate-bud .pt-r {
+      --o: 0.78;
+      transform: rotate(-34deg) scale(0.82);
+    }
+
+    .gate-bud .pt-ml {
+      --o: 0.9;
+      transform: rotate(16deg) scale(0.9);
+    }
+
+    .gate-bud .pt-mr {
+      --o: 0.9;
+      transform: rotate(-16deg) scale(0.9);
+    }
+
+    .gate-bud .pt-c {
+      --o: 1;
+      opacity: 1;
+    }
+
+    #gate.ready .gate-bud .pt {
+      transform: none;
+      opacity: var(--o);
+    }
+
     #gate h1 {
       font-family: var(--font-display);
       font-size: clamp(1.9rem, 6.4vw, 3.2rem);
@@ -1334,6 +2353,7 @@
       margin: 0 0 10px;
       text-shadow: 0 8px 30px rgba(255, 110, 169, 0.35);
     }
+
     #gate p {
       font-family: var(--font-hand);
       font-size: clamp(1.4rem, 3.8vw, 1.9rem);
@@ -1342,8 +2362,15 @@
       line-height: 1.3;
       margin: 0 auto 24px;
     }
-    .gate-cd { display: flex; justify-content: center; gap: clamp(8px, 2.4vw, 16px); margin-bottom: 18px; }
-    .gate-cd > div {
+
+    .gate-cd {
+      display: flex;
+      justify-content: center;
+      gap: clamp(8px, 2.4vw, 16px);
+      margin-bottom: 18px;
+    }
+
+    .gate-cd>div {
       flex: 1 1 0;
       min-width: 0;
       max-width: 112px;
@@ -1354,16 +2381,39 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
-    .gate-cd > div:last-child { border-color: rgba(255, 110, 169, 0.6); box-shadow: 0 0 28px rgba(255, 110, 169, 0.28); }
+
+    .gate-cd>div:last-child {
+      border-color: rgba(255, 110, 169, 0.6);
+      box-shadow: 0 0 28px rgba(255, 110, 169, 0.28);
+    }
+
     .gate-cd b {
       display: block;
       font: 600 clamp(1.8rem, 8.6vw, 3.1rem) / 1 var(--font-display);
       font-variant-numeric: tabular-nums;
     }
-    .gate-cd > div:last-child b { color: #ff9cc7; }
-    .gate-cd span { display: block; margin-top: 8px; font-size: 0.8rem; font-weight: 700; color: #d2b7cc; }
-    .gate-when { font-size: 0.88rem; color: #d2b7cc; }
-    .gate-key { margin-top: 22px; }
+
+    .gate-cd>div:last-child b {
+      color: #ff9cc7;
+    }
+
+    .gate-cd span {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #d2b7cc;
+    }
+
+    .gate-when {
+      font-size: 0.88rem;
+      color: #d2b7cc;
+    }
+
+    .gate-key {
+      margin-top: 22px;
+    }
+
     .gate-key-btn {
       background: none;
       border: 0;
@@ -1374,7 +2424,14 @@
       text-decoration: underline dotted;
       text-underline-offset: 4px;
     }
-    .gate-key-row { display: flex; gap: 8px; max-width: 360px; margin: 0 auto; }
+
+    .gate-key-row {
+      display: flex;
+      gap: 8px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
     .gate-key-row input {
       flex: 1;
       min-width: 0;
@@ -1386,14 +2443,33 @@
       color: #fff3f8;
       font: 600 16px var(--font-body);
     }
-    .gate-key-row input:focus-visible { outline: 2px solid #ff6ea9; outline-offset: 2px; }
-    .gate-key-msg { min-height: 1.5em; margin-top: 10px; font-size: 0.9rem; color: #ffc6df; }
+
+    .gate-key-row input:focus-visible {
+      outline: 2px solid #ff6ea9;
+      outline-offset: 2px;
+    }
+
+    .gate-key-msg {
+      min-height: 1.5em;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #ffc6df;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      #gate::before, .gate-bud { animation: none; }
-      .gate-bud .pt { transition: none; }
+
+      #gate::before,
+      .gate-bud {
+        animation: none;
+      }
+
+      .gate-bud .pt {
+        transition: none;
+      }
     }
   </style>
 </head>
+
 <body>
   <!-- Scroll Progress Bar & Aurora Glow -->
   <div id="progressBar" aria-hidden="true"></div>
@@ -1408,7 +2484,8 @@
   <!-- Hanging Warm Fairy Lights -->
   <div class="fairy-wrap" id="fairyWrap" aria-hidden="true">
     <svg class="fairy-svg" viewBox="0 0 1200 54" preserveAspectRatio="none">
-      <path d="M0,8 Q150,42 300,12 T600,14 T900,12 T1200,8" fill="none" stroke="rgba(255,215,170,0.38)" stroke-width="2" />
+      <path d="M0,8 Q150,42 300,12 T600,14 T900,12 T1200,8" fill="none" stroke="rgba(255,215,170,0.38)"
+        stroke-width="2" />
       <g id="fairyBulbs"></g>
     </svg>
   </div>
@@ -1421,7 +2498,7 @@
     <button class="ctrl-btn active" id="lightsBtn" title="Toggle fairy lights" aria-label="Toggle lights">
       <span>✨</span><span class="ctrl-label">Lights</span>
     </button>
-        <button class="ctrl-btn" id="balloonBtn" title="Release poppable balloons" aria-label="Release balloons">
+    <button class="ctrl-btn" id="balloonBtn" title="Release poppable balloons" aria-label="Release balloons">
       <span>🎈</span><span class="ctrl-label">Balloons</span>
     </button>
     <button class="ctrl-btn" id="musicBtn" title="Toggle birthday melody" aria-label="Toggle music">
@@ -1485,7 +2562,8 @@
       <div class="gate-key" id="gateKey">
         <button class="gate-key-btn" id="gateKeyBtn" type="button">🗝️ Got the secret passcode?</button>
         <div class="gate-key-row" id="gateKeyRow" hidden>
-          <input id="gateKeyInput" type="text" placeholder="Type the passcode" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Secret passcode" />
+          <input id="gateKeyInput" type="text" placeholder="Type the passcode" autocomplete="off" autocapitalize="off"
+            spellcheck="false" aria-label="Secret passcode" />
           <button class="btn btn-gold" id="gateKeyGo" type="button">Unlock</button>
         </div>
         <div class="gate-key-msg" id="gateKeyMsg" role="status"></div>
@@ -1505,7 +2583,8 @@
         <a href="#cakeSection" class="scroll-cue">Scroll down to cut your cake ↓</a>
       </div>
 
-      <div class="pond-stage" id="pondStage" role="button" tabindex="0" aria-label="Tap the pink lotus to bloom and receive a birthday wish">
+      <div class="pond-stage" id="pondStage" role="button" tabindex="0"
+        aria-label="Tap the pink lotus to bloom and receive a birthday wish">
         <canvas id="lotusCanvas"></canvas>
         <div class="pond-hint" id="pondHint">Tap the pink lotus to bloom a wish 🪷</div>
       </div>
@@ -1526,7 +2605,9 @@
 
           <div class="mic-meter" id="micMeter">
             <span style="font-size:0.82rem; font-weight:800;">🎤 Blow gently:</span>
-            <div class="mic-track"><div class="mic-fill" id="micFill"></div></div>
+            <div class="mic-track">
+              <div class="mic-fill" id="micFill"></div>
+            </div>
           </div>
 
           <p class="cake-reaction" id="cakeReaction"></p>
@@ -1535,8 +2616,9 @@
             <button class="btn btn-primary" id="blowBtn">💨 Blow Out Candles</button>
             <button class="btn btn-soft" id="micBtn">🎤 Blow into Mic</button>
             <button class="btn btn-gold" id="cutBtn" style="display:none;">🔪 Cut the Cake</button>
-            <button class="btn btn-primary" id="biteBtn" style="display:none;">🍰 Take Your Birthday Bite</button>
-            <button class="btn btn-gold" id="feedBtn" style="display:none;">👑 Feed Your Loved Ones</button>
+            <button class="btn btn-primary" id="biteBtn" style="display:none;">🍰 Take Your Birthday Bite 😘</button>
+            <button class="btn btn-gold" id="feedBtn" style="display:none;"> 😋 Feed Me (I'm Hungry, Waiting
+              🥹)</button>
             <button class="btn btn-soft" id="relightBtn" style="display:none;">🕯️ Relight Candles</button>
           </div>
         </div>
@@ -1553,14 +2635,17 @@
         <circle class="dist-halo" cx="374" cy="88" r="10" style="animation-delay:1.2s;" />
         <circle cx="46" cy="88" r="8" fill="var(--pink)" />
         <circle cx="374" cy="88" r="8" fill="var(--gold)" />
-        <text x="46" y="114" fill="var(--fg)" text-anchor="middle" font-family="Caveat" font-size="23" id="distLeft">Sanjana</text>
-        <text x="374" y="114" fill="var(--fg)" text-anchor="middle" font-family="Caveat" font-size="23" id="distRight">Mister AI 🤣</text>
+        <text x="46" y="114" fill="var(--fg)" text-anchor="middle" font-family="Caveat" font-size="23"
+          id="distLeft">Sanjana</text>
+        <text x="374" y="114" fill="var(--fg)" text-anchor="middle" font-family="Caveat" font-size="23"
+          id="distRight">Mister AI 🤣</text>
         <g>
           <text font-size="20" text-anchor="middle" y="6">💖</text>
           <animateMotion dur="4.5s" repeatCount="indefinite" path="M46 88 Q210 -22 374 88" />
         </g>
       </svg>
-      <p class="hand" id="distLine" style="font-size:clamp(1.45rem, 3vw, 1.8rem); max-width:38ch; margin:4px auto 0; line-height:1.3;"></p>
+      <p class="hand" id="distLine"
+        style="font-size:clamp(1.45rem, 3vw, 1.8rem); max-width:38ch; margin:4px auto 0; line-height:1.3;"></p>
 
       <div id="photoWrap" style="display:none; margin-top:26px;">
         <span class="eyebrow">MY FAVOURITE PERSON</span>
@@ -1569,22 +2654,24 @@
     </section>
 
     <!-- CHAPTER 4: WAX-SEALED PERSONAL LOVE LETTER -->
-    <section class="card reveal">
+    <section class="card reveal letter-feature">
       <div class="letter-shell">
-        <span class="eyebrow">READ THIS ONE SLOWLY</span>
-        <h2 id="letterHeading">A Letter For <em>My Pink Lotus</em> 💌</h2>
+        <span class="eyebrow">THE HEART OF THIS SURPRISE 💌</span>
+        <h2 id="letterHeading">A Letter For My Pink Lotus 💌</h2>
 
         <div class="seal-box" id="sealBox" role="button" tabindex="0">
           <div class="wax-seal">🪷</div>
           <div class="hand" style="font-size:clamp(1.65rem, 3.6vw, 2.1rem);">Tap to break the Pink Lotus seal</div>
-          <p class="lead" style="margin:4px auto 0; font-size:0.92rem;">Written with everything I actually feel for you</p>
+          <p class="lead" style="margin:4px auto 0; font-size:0.98rem;">Written with everything I actually feel for you
+          </p>
         </div>
 
         <article class="letter-paper" id="letterPaper">
           <div class="voice-player" id="voiceBox">
             <span style="font-size:1.4rem;">🎧</span>
             <div style="flex:1;">
-              <div style="font-size:0.82rem; font-weight:800; color:#c2255c; margin-bottom:4px;">Press play while you read 💕</div>
+              <div style="font-size:0.82rem; font-weight:800; color:#c2255c; margin-bottom:4px;">Press play while you
+                read 💕</div>
               <audio id="voiceAudio" controls></audio>
             </div>
           </div>
@@ -1598,13 +2685,15 @@
     <section class="card reveal">
       <span class="eyebrow">BECAUSE I NOTICE EVERYTHING</span>
       <h2>Little Things <em>Just For You</em> 🧸🍦</h2>
-      <p class="lead">Since I can't hand you a giant soft toy or take you for ice cream tonight, I tucked a tiny piece of both right here.</p>
+      <p class="lead">Since I can't hand you a giant soft toy or take you for ice cream tonight, I tucked a tiny piece
+        of both right here.</p>
 
       <div class="cozy-grid">
         <div class="mini-box">
           <div>
             <h3>Squishy Plushie Hugs</h3>
-            <p class="lead" style="font-size:0.88rem; margin:0 auto;">Tap any soft toy for a squeaky long-distance hug</p>
+            <p class="lead" style="font-size:0.88rem; margin:0 auto;">Tap any soft toy for a squeaky long-distance hug
+            </p>
             <div class="plush-row" id="plushRow"></div>
           </div>
           <div>
@@ -1625,45 +2714,64 @@
             <div class="btn-row" style="margin-top:10px; gap:7px; justify-content:center;">
               <button class="chip-btn" id="sprinkleBtn">✨ Sprinkles</button>
               <button class="chip-btn" id="cherryBtn">🍒 Cherry</button>
-              <button class="chip-btn" id="eatIceBtn" style="background:var(--pink); color:#fff; border-color:transparent;">😋 Eat It</button>
+              <button class="chip-btn" id="eatIceBtn"
+                style="background:var(--pink); color:#fff; border-color:transparent;">😋 Eat It</button>
             </div>
           </div>
         </div>
       </div>
-
-      <div style="margin-top:36px;">
-        <span class="eyebrow">FOR THE DAYS WE'RE APART</span>
-        <h2 style="font-size:clamp(1.5rem, 3.6vw, 2.1rem);">Open <em>When...</em></h2>
-        <div class="env-grid" id="openWhenGrid"></div>
-      </div>
     </section>
 
-        <!-- CHAPTER 5.5: BIRTHDAY FUN ZONE (WHEEL + CATCH GAME + RUNAWAY 'NO' + BALLOONS) -->
+    <!-- CHAPTER 5.1: OPEN WHEN ENVELOPES -->
+    <section class="card reveal">
+      <span class="eyebrow">FOR THE DAYS WE'RE APART</span>
+      <h2>Open <em>When...</em></h2>
+      <div class="env-grid" id="openWhenGrid"></div>
+    </section>
+
+    <!-- CHAPTER 5.5: SANJANA'S LITTLE DREAM CARNIVAL -->
     <section class="card reveal" id="funZone">
-      <span class="eyebrow">PLAYTIME FOR THE BIRTHDAY GIRL</span>
-      <h2>Sanjana's 19th <em>Fun Zone</em> 🎡🎮</h2>
-      <p class="lead">Because turning 19 should feel like a mini carnival too — spin the wheel, catch your favourite treats, and try saying no to your man 😜.</p>
+      <span class="eyebrow">A LITTLE CARNIVAL, MADE JUST FOR YOU 🪷</span>
+
+      <h2>Welcome to Your <em>Dreamland</em> 🎠💕</h2>
+
+      <p class="lead">
+        No ordinary birthday games for my girl! 🙃
+        We've got pink lotuses, endless ice creams, cuddly teddy bears
+        and a whole lot of love from your Mannn. Ready, princess? 🧸🍦
+      </p>
 
       <div class="fun-grid">
-        <!-- 1. Spin the 19th Birthday Fortune Wheel -->
+        <!-- 1. Spin the Birthday Treat Wheel -->
         <div class="fun-box">
           <div>
-            <h3>Spin the Birthday Wheel 🎡</h3>
-            <p class="lead" style="font-size:0.86rem; margin-top:4px;">Tap spin to unlock a random birthday perk or dare!</p>
+            <h3>🎡 Spin for a Little Treat!</h3>
+            <p class="lead" style="font-size:0.86rem; margin-top:4px;">
+              What will your Mannn owe you next? Spin and find out! 🙃
+            </p>
           </div>
           <div class="wheel-wrap">
             <div class="wheel-pointer" aria-hidden="true"></div>
             <canvas id="wheelCanvas" width="320" height="320"></canvas>
           </div>
-          <p class="wheel-result" id="wheelResult">Ready to test your 19th birthday luck, Baby? ✨</p>
-          <button class="btn btn-gold" id="spinBtn" type="button">🎰 Spin the Wheel!</button>
+          <p class="wheel-result" id="wheelResult">
+            Your birthday luck is waiting, my pink lotus! 🪷✨
+          </p>
+          <button class="btn btn-gold" id="spinBtn" type="button">
+            💗 Spin My Treat Wheel!
+          </button>
         </div>
 
-        <!-- 2. Catch the Pink Lotuses & Ice Creams Mini-Game -->
+        <!-- 2. Catch Your Dream Treats -->
         <div class="fun-box">
           <div style="width:100%;">
-            <h3>Catch Your Favourites 🪷🍦</h3>
-            <p class="lead" style="font-size:0.86rem; margin:4px auto 10px;">Tap falling 🪷 (+2), 🍦 (+1), 🧸 (+3) &amp; 👑 (+5) in 20 seconds!</p>
+            <h3>🧸 Catch Your Happiness!</h3>
+            <p class="lead" style="font-size:0.86rem; margin:4px auto 10px;">
+              Catch falling favourites before they disappear!
+            </p>
+            <p style="font-size:0.82rem; text-align:center;">
+              🪷 +2 &nbsp; 🍦 +2 &nbsp; 🧸 +5 &nbsp; 💗 +3
+            </p>
             <div class="game-hud">
               <span>Score: <strong id="gameScore" style="color:var(--gold);">0</strong></span>
               <span>Best: <strong id="gameBest" style="color:var(--leaf);">0</strong></span>
@@ -1673,60 +2781,113 @@
 
           <div class="game-arena" id="gameArena">
             <div class="game-overlay" id="gameOverlay">
-              <div class="hand" id="gameMsg" style="font-size:1.65rem; color:var(--pink-soft); line-height:1.25;">Tap Start &amp; catch as many treats as you can! 🎉</div>
-              <button class="btn btn-primary" id="startGameBtn" type="button">🎮 Start 20s Rush</button>
+              <div class="hand" id="gameMsg" style="font-size:1.65rem; color:var(--pink-soft); line-height:1.25;">
+                Your little happiness is falling from the sky! 🪷🍦
+              </div>
+              <button class="btn btn-primary" id="startGameBtn" type="button">
+                🧸 Let Me Catch Them!
+              </button>
             </div>
           </div>
 
-          <button class="btn btn-soft" id="releaseBalloonsBtn" type="button" style="width:100%;">🎈 Release Poppable 19th Balloons!</button>
+          <p style="font-size:0.82rem; text-align:center; margin:8px 0;">
+            Collect all the little things that make you smile, baby! 🥹
+          </p>
+
+          <button class="btn btn-soft" id="releaseBalloonsBtn" type="button" style="width:100%;">
+            🎈 Release a Sky Full of Love!
+          </button>
         </div>
       </div>
 
-      <!-- 3. Cheeky Runaway "No" Promise Card -->
+      <!-- 3. A Little Promise From My Pink Lotus -->
       <div class="promise-box">
-        <span class="eyebrow">QUICK BIRTHDAY CHECK FROM MISTER AI 🤣</span>
+        <span class="eyebrow">ONE LITTLE PROMISE, BIRTHDAY GIRL 🪷💕</span>
+
         <h3 style="font-family:var(--font-display); font-size:clamp(1.3rem, 3vw, 1.75rem); margin:10px 0 4px;">
-          Do you promise to stay the happiest 19-year-old &amp; give your man the tightest hug when we meet? 🫂💗
+          Until the day we meet, promise me you'll keep that beautiful smile alive, take
+          good care of yourself, never forget how special you are, and save the warmest, biggest hug for meeeee. 🥹🫂🌷❤️
         </h3>
+
         <div class="promise-arena" id="promiseArena">
-          <button class="btn btn-primary" id="yesBtn" type="button">Yes, Always! 💖</button>
-          <button class="btn btn-soft" id="noBtn" type="button">No 😜</button>
+          <button class="btn btn-primary" id="yesBtn" type="button">
+            Promise, As I'm a Good girl! 💗
+          </button>
+          <button class="btn btn-soft" id="noBtn" type="button">
+            Let me think, as I'm a Stupid! 😜
+          </button>
         </div>
+
         <p class="promise-reply" id="promiseReply"></p>
       </div>
+
     </section>
 
-    <!-- CHAPTER 6: SOMEDAY MEMORIES & BIRTHDAY VOUCHERS -->
+    <!-- CHAPTER 6: SOMEDAY MEMORIES -->
     <section class="card reveal">
       <span class="eyebrow">EVERY FIRST IS STILL AHEAD OF US</span>
       <h2>Memories We Haven't <em>Made Yet</em> 📸</h2>
       <p class="lead">We don't need old photos to know how real this is — every one of these is waiting for us.</p>
       <span class="swipe-hint">← Swipe sideways →</span>
       <div class="reel" id="somedayReel"></div>
+    </section>
 
-      <div style="margin-top:38px;">
-        <span class="eyebrow">ROYAL EDICT FROM YOUR PERSONAL GOD</span>
-        <h2 style="font-size:clamp(1.5rem, 3.6vw, 2.1rem);">Your 19th Birthday <em>Vouchers</em> 🎟️</h2>
-        <p class="lead">No expiry, zero excuses. Tap any voucher to stamp it redeemed.</p>
-        <div class="vouchers" id="voucherGrid"></div>
+    <!-- CHAPTER 6.5: BIRTHDAY WISHES -->
+    <section class="card reveal">
+      <span class="eyebrow">A LITTLE SOMETHING FROM YOUR MANNn 💗</span>
+
+      <h2 style="font-size:clamp(1.5rem, 3.6vw, 2.1rem);">
+        Birthday <em>Shopping Treats</em> 🛍️
+      </h2>
+
+      <p class="lead">
+        A few little surprises for my birthday girl! Scratch to reveal each one,
+        then swipe left to explore the next. Pick what you like and let me spoil you a little. 🤭❤️
+      </p>
+
+      <p class="voucher-progress" id="voucherProgress" aria-live="polite"></p>
+
+      <div class="vouchers" id="voucherGrid"></div>
+
+      <div class="voucher-nav">
+        <button class="btn btn-soft voucher-prev" id="previousVoucherBtn" type="button" hidden>
+          ← Previous card
+        </button>
+        <button class="btn btn-soft voucher-next" id="nextVoucherBtn" type="button" hidden>
+          ⏭️ Skip to the next card
+        </button>
       </div>
     </section>
 
     <!-- CHAPTER 7: EMOTIONAL GRAND FINALE -->
     <section class="card finale reveal">
-      <span class="eyebrow">ONE LAST THING</span>
-      <h2>Before You Close <em>This Page</em> ✨</h2>
-      <p class="lead" style="margin:0 auto 22px;">Open your camera right now and send your man your prettiest birthday smile — seeing you happy is all he wants today 📸🥹❤️</p>
-      <button class="btn btn-primary" id="finaleBtn">🎆 Open Your Final Birthday Wish</button>
+      <span class="eyebrow">ONE LAST LITTLE SURPRISE 🥹💕</span>
+
+      <h2>Waittt, My Pink Lotus… <em>Don't Leave Yettt!</em> 🪷</h2>
+
+      <p class="lead" style="margin:0 auto 22px;">
+        Before you leaveee, send your Mannn that prettiest birthday smile of yours. 📸💕
+        Anddd… Wanna Seeeee Meeeeee????? 🙈❤️
+        Come onnn, let my babyyyy finally see her Mannnn! I've kept something special just for youuu! 🫂😘
+      </p>
+
+      <button class="btn btn-primary" id="finaleBtn">
+        🙈 Yesss, Show Me My Mannnn!
+      </button>
 
       <div class="finale-reveal" id="finaleReveal">
         <p id="finaleLine1"></p>
         <p class="sub-final" id="finaleLine2"></p>
-        <div class="tap-fw-hint">✨ Tip: Tap anywhere on the screen to launch more birthday fireworks! 🎆</div>
+        <p id="finaleLine3"></p>
+        <div class="tap-fw-hint">
+          ✨ One last thinggg, baby… tap anywhere and let the sky celebrate YOUUU! 🎆🪷
+        </div>
       </div>
     </section>
 
-    <footer id="footerText">From Nitin to my PINK LOTUS, Sanjana 🪷❤️</footer>
+    <footer id="footerText">
+      Made with all my heart, from Nitin to his favourite girl, Sanjana 🪷❤️
+    </footer>
   </main>
 
   <script>
@@ -1755,17 +2916,18 @@
         "Still no! The real key is with your man 😌"
       ],
       senderName: "Nitin",
-      senderTitle: "The God 👑",
+      senderTitle: "The God 😎",
+      whatsappNumber: "+91 8207894163",
       nickname: "cute little stupid girl",
 
       // Entrance & Hero
       entranceSubtitle: "Put your volume up a little, cute little baby — your man has made something special for your 19th.",
-      heroTagline: "For God's special child — blooming like a pink lotus, even from miles away.",
+      heroTagline: "For God's special child - blooming like a pink lotus, even from miles away.",
 
       // Optional: Put her 1–2 photos in the same folder as index.html and uncomment below!
       photos: [
-        { img: "sanjana1.jpeg", caption: "God's special child ✨" },
-        { img: "sanjana2.jpeg", caption: "My favourite smile 🪷" }
+        { img: "sanjana1.jpeg", caption: "Ahhh those expression, dayummm 😘" },
+        { img: "sanjana2.jpeg", caption: "God's special child, my babyyy ✨" }
       ],
 
       // Optional: Put an .mp3 voice note or song in the same folder and enter its filename here
@@ -1773,86 +2935,104 @@
 
       // Wishes shown when she taps the blooming Pink Lotus
       wishes: [
-        "Happy 19th, Baby — my cute little stupid girl 😘🪷. May this year be just as gentle, warm, and bright as your pure heart ✨🤍.",
-        "Official birthday gift from God: unlimited ice cream, giant soft toys, tight hugs, and zero overthinking at 19 👑🍦🧸.",
-        "May every quiet wish tucked inside your heart bloom effortlessly this year — you deserve the whole world, my pink lotus 🥹🌸💫.",
-        "No matter how many cities sit between us today, every single road in my life leads straight to you — can't wait till I finally hold you for real 🛣️🫶❤️.",
-        "Never forget even for a second — you are God's special child, and you are deeply, endlessly, unconditionally loved ❤️🫶🪷."
+        "Happy 19th, Baby — my cute little stupid girl 😘🪷. May your beautiful heart always find a thousand reasons to smile. Never let the world take away your softness. ✨🤍",
+        "May God spoil you endlessly this year — with ice creams, giant soft toys, warm hugs, forehead kisses and all the little things your heart secretly wishes for. 🧸🍦🥹",
+        "My pink lotus, may every little prayer you whisper and every dream you hide in your heart find its way to reality. You deserve a life as beautiful as your soul. 🌸💫",
+        "I wish I could pause the distance tonight, hold you close, kiss your forehead and remind you how precious you are to me. Someday, no more wishing for hugs. 🫂❤️",
+        "Never forget, my love, you're God's beautiful creation and my favourite blessing. I hope you always feel as loved, cherished and special as you truly are. ❤️🪷"
       ],
 
       // Cake Ceremony Reactions
       cakeText: {
-        lit: "Close your eyes baby, make your biggest 19th birthday wish — then blow out the candles! 😘😘😘 ✨",
-        blown: "Wish locked in by your Mannn! 👑 Now tap Cut the Cake!",
-        cutting: "Slicing your 19th birthday pink lotus velvet cake… 🔪✨",
-        sliced: "Cleanest slice ever! Go ahead — take your first birthday bite (and feed your Man too 🎂).",
-        bitten: "Careful, cute little baby girl — don't get pink frosting on your nose! 😋🪷",
-        fedGod: "Your Man accepts this sacred cake offering! Infinite blessings & hugs unlocked 👑💕"
+        lit: "Close those pretty eyes, baby… make a wish as big as your dreams. Your 19th chapter is about to begin! 😘✨",
+        blown: "Anddd the candles are gone! May every little wish find its way to you, my princess. Your Mannn is sending extra blessings! 👑💗",
+        cutting: "Easyyy, birthday girl! That's your pink lotus velvet cake we're slicing… save the prettiest piece for me! 🎂🪷",
+        sliced: "Perfect slice for my perfect girl! Now take your first birthday bite… and don't forget your Man is waiting for his share! 😋❤️",
+        bitten: "Awww, look at my little birthday baby! I bet you've got the cutest frosting smile right now. Wish I could kiss it away! 😘🩷",
+        fedGod: "Mannn officially accepts this royal birthday offering! In return: unlimited forehead kisses, tight hugs and lifetime pampering. Deal? 👑💕"
       },
 
       // Long-distance note
-      distanceLine: "Miles apart on a map, yet you're still the closest person to my heart ❤️🌍. We don't need piles of old photos to know how real this is — no distance could ever stop me from celebrating my favourite person 🥹✨.",
+      distanceLine: "Miles apart on a map, yet you're still the closest person to my heart ❤️🌍. We may not have countless memories together just yet, but every little moment with you means more than a thousand pictures ever could - no distance could ever stop me from celebrating my favourite person 🥹✨.",
 
       // Your Personal Letter
-      letterTitle: "A Letter For <em>My 19-Year-Old Pink Lotus</em>",
+      letterTitle: "A Letter For My Pink Lotus 💌",
       letterParagraphs: [
-        "Happy 19th Birthday, Baby 😘🎂✨. If I could trade anything to teleport for just one evening, I'd be standing right outside your door right now — holding a pink lotus cake, a giant soft toy, your favourite ice cream, and pulling you into the tightest, longest hug 🧸🍦🤍. Since these miles are getting in our way tonight, I poured a piece of my heart right here so you can still feel how close you really are to me 💌.",
-        "I tease you and call you my cute little stupid girl all the time 😜💕 — mostly because nobody else in this world can melt my whole mood and make me smile this effortlessly. Being so pure-hearted, warm, and adorably silly at the exact same time is a rare kind of magic ✨, and the sweetest part is that you don't even realize how much quiet light you bring into my life every single day 🥹🌸.",
-        "You really are God's special child 🕊️💖 — and I'm never giving up my favourite job as God to protect your peace, cheer for you, and look out for you always 👑🫶. Even through a tiny phone screen, hearing your voice, listening to your random stories, and watching your eyes light up when you laugh are genuinely the safest, happiest parts of my day 📞💫.",
-        "Sometimes it does hurt a little that we don't have piles of photos together yet, or that I can't sit beside you and hold your hand tonight 🌙💭. Still, it doesn't scare me even a tiny bit — because every first hug, every chaotic selfie, every late-night ice cream walk, and every real memory is still waiting for us, and I'm saving my very best days just to live them with you 📸🤍✨.",
-        "A pink lotus blooms softly and gracefully no matter what surrounds it 🪷💗. That is you, Sanjana — gentle, strong, and completely irreplaceable. Welcome to 19, my love 🎉👑. No matter how many kilometres sit between us today, I hope you fall asleep tonight feeling deeply seen, endlessly treasured, and 100% certain that you are the most valuable person in my world ❤️🥹🪷."
+        "Happyyyy 19th Birthdayyyy, my babyyyy! 😘🎂🥳🪷 I wish I could magically appear at your door tonight with a giant soft toy 🧸, your favourite ice cream 🍦 and the tightest birthday hug everrr! 🫂💕 Until then, imagine your Mannn stealing the first birthday hug and a thousand kisses! 😚💋✨",
+        "You know what, my cute little stupid girl? ❤️ Your random stories, silly tantrums, endless talks and those adorable little expressions have become some of my favourite things everrr. 🥹🌸 I never knew someone could make ordinary moments feel this special. Somehow, you became the prettiest little part of my everyday life. 🫶💗",
+        "I hope you never forget how precious you are, my love. 🥺🕊️ May God protect your beautiful heart, fulfil your tiniest wishes and give you a million reasons to smile. 🌷✨ I want to be there for your happy days, your difficult ones, your random midnight stories and every little victory. You deserve to feel loved, safe and celebrated every single day. ❤️🫂",
+        "And baby, we still have so many beautiful firsts waiting for us... 🥹 Our birthday hugs, silly selfies, random ice cream dates, long walks and countless memories yet to be made. 📸🍦🌙 I don't know what every tomorrow holds, but I know I'd love to experience those little moments with you. You are one of the most beautiful things that ever happened to me, Sanjana. 🪷❤️ Happy 19th, my favourite girl. Here's to you, to us, and to a thousand little stories still waiting to be written. 🥂💗🧿"
       ],
 
       // Soft Toy Hug Messages
       plushies: [
-        { emoji: "🐰", name: "Lotus Bunny", msg: "Lotus Bunny squeaks: 'Happy 19th to the cutest girl ever!' 🐰🪷" },
-        { emoji: "🧸", name: "Berry Bear",  msg: "Berry Bear sends the tightest, warmest hug across cities! 🧸💕" },
-        { emoji: "🐼", name: "Sleepy Panda",msg: "Sleepy Panda says: 'Only smiles and sweet dreams tonight!' 🐼✨" }
+        {
+          emoji: "🐰",
+          name: "Lotus Bunny",
+          msg: "Lotus Bunny says: 'Happy 19th, my pretty girl! Sending you a thousand bunny kisses and extra-extra cuddles from your Mannn!' 🐰🪷😘💕"
+        },
+        {
+          emoji: "🧸",
+          name: "Berry Bear",
+          msg: "Berry Bear says: 'Here's the biggest bear hug for my favourite human! Pretend I'm your Mannn until he can hold you himself!' 🧸🫂❤️"
+        },
+        {
+          emoji: "🐼",
+          name: "Sleepy Panda",
+          msg: "Sleepy Panda whispers: 'No overthinking, no sad thoughts, only a pretty smile tonight! You're loved more than you know, princess!' 🐼🌙💗"
+        }
       ],
 
       // Open When Envelopes
       openWhen: [
         {
           title: "Open when you miss me 🥺💕",
-          text: "Close your eyes for five seconds, Baby, and take a slow breath 🤍. I promise you're already running through my mind right now too 💭. I hate these kilometres between us just as much as you do, so stop holding back and call me — I'll drop everything just to hear your voice and see your face 📞🫶✨."
+          text: "Awww, my baby misses her Mannn? 🥹❤️ Come here, one biiig virtual hug first! 🫂 Close your eyes and imagine me holding you close and kissing your forehead. 😘 I miss you too, my love. Now call me, I want to hear that pretty voice of yours! 📞💗"
         },
         {
           title: "Open when you're having a tough day 🌧️🫂",
-          text: "Hey, my cute little stupid girl 🥺💗 — you never have to pretend you're okay or carry heavy days all by yourself. Your man is literally one call away 👑📞, always on your team, ready to listen to every tiny rant, make you laugh again, and protect your peace until the bad mood disappears 🌸🤍."
+          text: "Heyyy, my little stupid girl 🥺💕 You don't have to be strong every single moment. It's okay to have bad days, to cry, or to simply do nothing. I'm on your team, always. Tell me everything, even the tiniest things. We'll get through the difficult days one little step at a time. 🫂❤️🌷"
         },
         {
           title: "Open when you can't sleep 🌙✨",
-          text: "Put the overthinking down for tonight, Baby 🧸💫. Look up at the night sky for a second — same moon, same stars, and the same guy miles away wishing he could pull you close and keep you safe till you drift off 🌌🤍. Hug your pillow tight and pretend it's me. Goodnight, my pink lotus 🪷😴💕."
+          text: "Put those overthinking thoughts away, my sleepy princess! 🧸 Take a deep breath, get cosy and hug your pillow tight. Imagine my arms around you, a little forehead kiss and me whispering, 'I've got you, baby.' 😘❤️ Now close those pretty eyes. Sweet dreams, my pink lotus. 🪷🌙💤"
         },
         {
           title: "Open when you forget how special you are 🪷👑",
-          text: "Read this slowly, twice if you need to 🥹💖: you are God's special child — soft-hearted, rare, and genuinely more than enough exactly as you are ✨. Never let one rough hour or self-doubt make you forget that you are deeply cherished, endlessly valued, and easily the most precious person in my world ❤️🫶."
+          text: "Look at me, baby. 🥺❤️ You're so much more beautiful than you realise. Your heart, your little imperfections, your silly side — I adore all of it. Never feel you have to change to deserve love. You're already enough, exactly as you are. And I'm so, so lucky that life brought YOU into mine. 🥹🫶💗"
         }
       ],
 
       // Future Firsts ("Memories We Haven't Made Yet")
       someday: [
-        { icon: "🫂", caption: "Our very first tight, never-letting-go hug 🤍" },
-        { icon: "📸", caption: "Our first chaotic, cute selfie together 😜💕" },
-        { icon: "🪷", caption: "Handing you real pink lotuses in person ✨" },
-        { icon: "🍦", caption: "Late-night ice cream walk, holding hands 🌙" },
-        { icon: "🧸", caption: "Getting you a giant soft toy to cuddle 💗" },
-        { icon: "😘", caption: "Our very first real kiss, finally 💋❤️" }
+        { icon: "🫂", caption: "That first hug where neither of us wants to let go 🥹🤍" },
+        { icon: "🪷", caption: "The day I finally bring you real pink lotuses 🌸✨" },
+        { icon: "🌍", caption: "Taking you to beautiful places and exploring the world together ✈️❤️" },
+        { icon: "🏔️", caption: "Watching sunsets, discovering new places and making memories in every corner of the world 🌅💕" },
+        { icon: "🍦", caption: "Late-night ice cream walks, hand in hand 🌙🍦" },
+        { icon: "😘", caption: "Our first real kiss… a moment worth waiting for 💋❤️" }
       ],
 
-      // Redeemable Birthday Vouchers
+      // Two Scratchable Wish Cards
       vouchers: [
-        { tag: "DIVINE IMMUNITY", title: "24-Hour 'No Calling You Stupid' Pass 👑", desc: "One full day of strictly royal compliments from your personal God — zero teasing allowed." },
-        { tag: "SWEET TREAT",     title: "Unlimited Ice Cream Date 🍦",            desc: "When we meet, every single scoop, waffle cone, and extra topping is strictly on me." },
-        { tag: "CUDDLE PASS",     title: "Giant Soft Toy Rescue 🧸",               desc: "One ridiculously big, squishy plushie of your choice — guaranteed, no budget excuses." },
-        { tag: "WISH GRANTED",    title: "Anything You Ask For Gift Pass 🎁",      desc: "Point at literally anything you want — a cute dress, earrings, chocolates, or a random craving — no questions asked, it's yours." },
-        { tag: "WHEN WE MEET",    title: "A Full Day Out, 100% Your Way ✨",       desc: "Your favourite food, endless photos, long walks holding hands, and zero rushing — the whole day belongs only to you." },
-        { tag: "PROMISE",         title: "Real-Life Birthday Redo 🪷🎂",           desc: "Real pink lotuses, a real cake, and the tightest hug the very day we finally meet." }
+        {
+          tag: "NO LIMITS ON WISHES 💌",
+          title: "Ask for Anything, Baby!",
+          desc: "Clothes, accessories, chocolates, a teddy bear, or anything else you can dream of—write your wish below and send it to Nitin. No category, no limits. 💗",
+          action: "custom"
+        },
+        {
+          tag: "ANYTHING YOU WANT TO TELL ME 💌",
+          title: "Missing You? Come Here Already!",
+          desc: "I miss you, baby. Want a kiss or a hug? Or is something bothering you, or is there anything you want to tell me? Write it below, or send this message as-is. I'm always here to listen. 💋🫂❤️",
+          action: "fun"
+        }
       ],
 
-      // Final Card
-      finaleLine1: "Happy 19th Birthday, Baby 🎂❤️. You really are God's special child — my baby, my sweetheart, my pink lotus, and the most important person in my entire world 🪷✨. No matter what happens or how busy life gets, you will always be my first priority 🤍.",
-      finaleLine2: "I've given you only one job, Baby — to always stay happy, no matter what 🥹🫶. Your man is always right beside his queen, choosing you and putting you first every single day 👑🪷💕"
+      finaleLine1: "HAHAHAHA GOT YOUUU! 🤣😭 You really thought GOD would reveal himself that easily? My pink lotus is too curious! 🤣🪷",
+      finaleLine2: "Okay okay, one day you'll see this face in person… and I'll be right there waiting for that first hug and your cutest smile. ❤️ But until that day comes, I've given you just one important job, my love — keep that beautiful smile alive and stay happy. And whenever you don't feel okay, remember your Mannn is always right here for you. 🥹🫂💗 I'm the luckiest Mannn to have you. Happy 19th, my baby! ❤️",
+      finaleLine3: "I HATEEEEE YOU SOOOOO MUCHHHHH! 😭😂 ABB NIKLO YAHA SEEE… CHALLL HATTT! 😘"
+
     };
     /* ==================== END OF CUSTOMIZATION AREA ==================== */
 
@@ -1873,7 +3053,8 @@
       $("#letterHeading").innerHTML = CONFIG.letterTitle;
       $("#finaleLine1").textContent = CONFIG.finaleLine1;
       $("#finaleLine2").textContent = CONFIG.finaleLine2;
-      $("#footerText").textContent = `From ${CONFIG.senderName} to my PINK LOTUS, ${CONFIG.herName} 🪷❤️`;
+      $("#finaleLine3").textContent = CONFIG.finaleLine3;
+      $("#footerText").textContent = `Made with all my heart, from Nitin to his favourite girl ${CONFIG.herName} 🪷❤️`;
 
       if (CONFIG.audioUrl) {
         $("#bgCustomAudio").src = CONFIG.audioUrl;
@@ -1935,7 +3116,7 @@
           g.connect(audioCtx.destination);
           osc.start(now);
           osc.stop(now + dur + 0.03);
-        } catch (e) {}
+        } catch (e) { }
       }
 
       const SFX = {
@@ -1953,7 +3134,7 @@
             const g = audioCtx.createGain(); g.gain.value = 0.2;
             src.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
             src.start();
-          } catch (e) {}
+          } catch (e) { }
         },
         slice() { tone(920, 0.14, "triangle", 0.05); tone(460, 0.22, "sine", 0.07, 0.06); },
         bite() { tone(240, 0.07, "square", 0.055); tone(380, 0.08, "triangle", 0.08, 0.05); tone(190, 0.08, "square", 0.045, 0.09); },
@@ -1977,7 +3158,7 @@
         $("#musicText").textContent = musicOn ? "Playing" : "Music";
         const customEl = $("#bgCustomAudio");
         if (CONFIG.audioUrl) {
-          if (musicOn) customEl.play().catch(() => {});
+          if (musicOn) customEl.play().catch(() => { });
           else customEl.pause();
           return;
         }
@@ -3190,7 +4371,7 @@
           godOfferings.push({ x: 478 + (idx - 1.5) * 26, y: 355, icon: ic, ph: idx * 1.3, life: 1 });
         });
         $("#cakeReaction").textContent = CONFIG.cakeText.fedGod;
-        toast("Divine approval granted! 👑✨");
+        toast("I eat a lotttt, Can't get full in one slice 🤣✨");
       });
 
       $("#relightBtn").addEventListener("click", () => {
@@ -3299,11 +4480,11 @@
       const FLAVORS = [
         { name: "Pink Lotus", col: "#ff8ab8" },
         { name: "Strawberry", col: "#ff5c8a" },
-        { name: "Chocolate",  col: "#6b3a24" },
-        { name: "Mango",      col: "#ffc145" },
-        { name: "Vanilla",    col: "#fff2d9" },
-        { name: "Pistachio",  col: "#9bdc8a" },
-        { name: "Blueberry",  col: "#8f7bff" }
+        { name: "Chocolate", col: "#6b3a24" },
+        { name: "Mango", col: "#ffc145" },
+        { name: "Vanilla", col: "#fff2d9" },
+        { name: "Pistachio", col: "#9bdc8a" },
+        { name: "Blueberry", col: "#8f7bff" }
       ];
       let scoops = [{ name: "Pink Lotus", col: "#ff8ab8" }];
       let sprinklesOn = false, cherryOn = false;
@@ -3403,26 +4584,400 @@
         $("#somedayReel").appendChild(d);
       });
 
-      // Fresh voucher key so it starts clean for Sanjana
-      const VOUCHER_KEY = "sanjana_19_vouchers_v2";
-      let usedVouchers = [];
-      try { usedVouchers = JSON.parse(localStorage.getItem(VOUCHER_KEY) || "[]"); } catch (e) {}
-      CONFIG.vouchers.forEach((v, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "voucher" + (usedVouchers.includes(i) ? " used" : "");
-        b.innerHTML = `<div class="v-tag">${v.tag}</div><div class="v-title">${v.title}</div><div class="v-desc">${v.desc}</div><div class="stamp">REDEEMED ✓</div>`;
-        b.addEventListener("click", (e) => {
-          if (b.classList.contains("used")) { toast("Already redeemed — show your Personal God! 👑"); return; }
-          b.classList.add("used");
-          usedVouchers.push(i);
-          try { localStorage.setItem(VOUCHER_KEY, JSON.stringify(usedVouchers)); } catch (err) {}
+      // Keep wish requests separate from older voucher redemption state.
+      const VOUCHER_KEY = "sanjana_19_vouchers_v5";
+      const WHATSAPP_NUMBER = CONFIG.whatsappNumber.replace(/\D/g, "");
+      const VOUCHER_CATEGORIES = {
+        custom: "Anything You Want",
+        fun: "Anything You Want to Tell Me"
+      };
+      let readyVouchers = [];
+      try {
+        const savedVouchers = JSON.parse(localStorage.getItem(VOUCHER_KEY) || "[]");
+        if (Array.isArray(savedVouchers)) {
+          readyVouchers = savedVouchers.filter((index) =>
+            Number.isInteger(index) && index >= 0 && index < CONFIG.vouchers.length
+          );
+        }
+      } catch (error) {
+        console.error("Could not read saved birthday request progress.", error);
+      }
+      const voucherGrid = $("#voucherGrid");
+      const voucherProgress = $("#voucherProgress");
+      const previousVoucherBtn = $("#previousVoucherBtn");
+      const nextVoucherBtn = $("#nextVoucherBtn");
+      const VOUCHER_SLIDE_DURATION = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280;
+      let currentVoucherIndex = -1;
+
+      function findNextVoucher(startIndex = 0) {
+        return CONFIG.vouchers.findIndex((_, index) =>
+          index >= startIndex && !readyVouchers.includes(index)
+        );
+      }
+
+      function advanceVoucher(card, index, direction = 1) {
+        const nextIndex = index + direction;
+        if (
+          nextIndex < 0 ||
+          nextIndex >= CONFIG.vouchers.length ||
+          card.classList.contains("is-sliding-out") ||
+          card.classList.contains("is-sliding-back")
+        ) return;
+
+        card.classList.remove("is-swiping");
+        card.style.removeProperty("transform");
+        card.style.removeProperty("opacity");
+        card.classList.add(direction > 0 ? "is-sliding-out" : "is-sliding-back");
+        previousVoucherBtn.disabled = true;
+        nextVoucherBtn.disabled = true;
+        window.setTimeout(() => showVoucher(nextIndex, direction), VOUCHER_SLIDE_DURATION);
+      }
+
+      function showVoucher(index, slideDirection = 0) {
+        currentVoucherIndex = index;
+        voucherGrid.replaceChildren();
+        voucherGrid.classList.remove("has-next");
+        previousVoucherBtn.hidden = index <= 0;
+        previousVoucherBtn.disabled = false;
+        nextVoucherBtn.hidden = index < 0 || index >= CONFIG.vouchers.length - 1;
+        nextVoucherBtn.disabled = false;
+
+        if (index < 0) {
+          voucherProgress.textContent = "You've checked out both wish cards! 💗";
+          return;
+        }
+
+        if (index >= CONFIG.vouchers.length) {
+          voucherProgress.textContent = "You've checked out both wish cards! 💗";
+          return;
+        }
+
+        const v = CONFIG.vouchers[index];
+        const category = VOUCHER_CATEGORIES[v.action];
+        if (!category) throw new Error(`Unknown voucher request action: ${v.action}`);
+        const hasRequestForm = v.action === "custom" || v.action === "fun";
+        const hasWishInput = v.action === "custom";
+        const hasOptionalMessage = v.action === "fun";
+        const hasMessageInput = hasWishInput || hasOptionalMessage;
+
+        const titleId = `voucher-title-${index}`;
+        const wishId = `voucher-wish-${index}`;
+        const productLinkId = `voucher-product-link-${index}`;
+        const wishFieldMarkup = hasWishInput
+          ? `<label for="${wishId}">YOUR WISH</label>
+             <textarea id="${wishId}" rows="3" maxlength="600" placeholder="Write your wish here, baby..." required></textarea>`
+          : hasOptionalMessage
+            ? `<label for="${wishId}">YOUR MESSAGE (OPTIONAL)</label>
+               <textarea id="${wishId}" rows="3" maxlength="1000" placeholder="Tell me what's on your mind, or write your wish..."></textarea>`
+            : "";
+        const productLinkFieldMarkup = !hasWishInput
+          ? ""
+          : `<label for="${productLinkId}">PRODUCT LINK (OPTIONAL)</label>
+             <input id="${productLinkId}" type="url" placeholder="Add a product link if you have one (optional)...">`;
+        const requestFormMarkup = hasRequestForm
+          ? [
+            `<form class="voucher-request-form" action="https://wa.me/${WHATSAPP_NUMBER}" method="get" target="_blank" rel="noopener noreferrer">`,
+            '<input type="hidden" name="text">',
+            wishFieldMarkup,
+            productLinkFieldMarkup,
+            `<button class="btn btn-primary request-submit" type="submit">${hasWishInput ? "Send to Mannn" : "Send to Nitin"}</button>`,
+            '<a class="btn btn-soft voucher-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp message ↗</a>',
+            '<p class="voucher-request-status" role="status" aria-live="polite"></p>',
+            '</form>'
+          ].join("")
+          : "";
+
+        const b = document.createElement("article");
+        b.className = "voucher";
+        b.setAttribute("role", "group");
+        b.setAttribute("aria-label", `${v.tag}. Scratch to reveal this ${hasMessageInput ? "message form" : "surprise"}.`);
+        b.innerHTML = [
+          '<div class="voucher-content" aria-hidden="true" inert>',
+          `<div class="v-tag">${v.tag}</div>`,
+          `<h3 class="v-title" id="${titleId}">${v.title}</h3>`,
+          `<p class="v-desc">${v.desc}</p>`,
+          requestFormMarkup,
+          '<div class="voucher-swipe-hint" aria-hidden="true">Swipe left for next <span>→</span></div>',
+          '</div>',
+          hasRequestForm ? '<div class="stamp" aria-hidden="true">REQUEST READY ✓</div>' : "",
+          `<canvas class="voucher-scratch" width="260" height="64" role="button" tabindex="0" aria-label="${v.tag}. Scratch to reveal this card."></canvas>`
+        ].join("");
+        const scratchLayer = b.querySelector(".voucher-scratch");
+        const voucherContent = b.querySelector(".voucher-content");
+        const requestForm = b.querySelector(".voucher-request-form");
+        const wishInput = requestForm && hasMessageInput ? b.querySelector(`#${wishId}`) : null;
+        const productLinkField = requestForm ? b.querySelector(`#${productLinkId}`) : null;
+        const whatsappMessage = requestForm && requestForm.elements.namedItem("text");
+        const requestStatus = requestForm && b.querySelector(".voucher-request-status");
+        const whatsappLink = requestForm && b.querySelector(".voucher-whatsapp-link");
+        voucherGrid.appendChild(b);
+        voucherProgress.textContent = `Voucher ${index + 1} of ${CONFIG.vouchers.length} — scratch to reveal, or skip ahead anytime.`;
+
+        if (index < CONFIG.vouchers.length - 1) {
+          b.classList.add("can-advance");
+          voucherGrid.classList.add("has-next");
+          nextVoucherBtn.textContent = readyVouchers.includes(index) ? "💌 Next surprise" : "⏭️ Skip this card";
+        }
+
+        if (readyVouchers.includes(index) && requestStatus) {
+          b.classList.add("request-ready");
+          requestStatus.textContent = hasWishInput
+            ? "This wish was prepared earlier. You can send it again or go back to your other card."
+            : "This message was prepared earlier. You can send it again or go back to your other card.";
+        }
+
+        function revealVoucher(e) {
+          if (b.classList.contains("revealed")) return;
+          b.classList.add("revealed");
+          b.setAttribute("aria-label", `${v.title}. ${hasMessageInput ? "Birthday message form." : "Birthday surprise."}`);
+          voucherContent.removeAttribute("aria-hidden");
+          voucherContent.removeAttribute("inert");
+          scratchLayer.classList.add("scratched");
+          scratchLayer.setAttribute("aria-hidden", "true");
+          scratchLayer.removeAttribute("role");
+          scratchLayer.tabIndex = -1;
           SFX.stamp();
-          burst(e.clientX, e.clientY, 38);
-          toast("Voucher stamped! Valid forever ✨");
+          const rect = b.getBoundingClientRect();
+          burst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2, 38);
+          toast(hasWishInput
+            ? "Scratch card revealed! Write your wish below 💌"
+            : "Scratch card revealed! Tell Nitin what's on your mind 💌");
+          if (requestStatus) {
+            if (readyVouchers.includes(index)) {
+              requestStatus.textContent = hasWishInput
+                ? "This wish was prepared earlier. You can edit it and send it again if you want."
+                : "This message was prepared earlier. You can edit it and send it again if you want.";
+              voucherProgress.textContent = `Voucher ${index + 1} was prepared earlier — you can revisit or send it again.`;
+            } else {
+              requestStatus.textContent = hasWishInput
+                ? "Add your wish below, then send it to Nitin on WhatsApp."
+                : "Write anything you'd like to tell Nitin, or send this message as-is.";
+              voucherProgress.textContent = hasWishInput
+                ? `Voucher ${index + 1} revealed — write your wish and send it to Nitin.`
+                : `Voucher ${index + 1} revealed — write a message or send it as-is.`;
+            }
+          } else {
+            voucherProgress.textContent = `Voucher ${index + 1} revealed — enjoy this little surprise! 💋🫂`;
+          }
+          if (e.type === "keydown" && wishInput) wishInput.focus({ preventScroll: true });
+        }
+
+        if (requestForm && whatsappMessage && requestStatus && whatsappLink) {
+          wishInput?.addEventListener("input", () => wishInput.setCustomValidity(""));
+          requestForm.addEventListener("submit", (e) => {
+            const wish = wishInput ? wishInput.value.trim() : "";
+            if (hasWishInput && wishInput && !wish) {
+              e.preventDefault();
+              wishInput.setCustomValidity("Please write your wish before sending it.");
+              requestForm.reportValidity();
+              return;
+            }
+            wishInput?.setCustomValidity("");
+
+            const productLink = productLinkField ? productLinkField.value.trim() : "";
+            const messageContent = wish || v.desc;
+            const message = [
+              "Hiii Mannnn! ❤️",
+              "",
+              `${CONFIG.herName} ${hasWishInput ? "has a birthday wish!" : "wants to tell you something!"}`,
+              "",
+              `- Category: ${category}`,
+              `${hasWishInput ? "- Wish:" : "- Message:"} ${messageContent}`,
+              ...(productLinkField ? [`- Product link: ${productLink || "Not provided"}`] : []),
+              "",
+              hasWishInput
+                ? "Please review my request, Finance Department! 😂💗"
+                : "I'm here to listen, always. 💗"
+            ].join("\n");
+            const whatsappUrl = new URL(`https://wa.me/${WHATSAPP_NUMBER}`);
+            whatsappUrl.searchParams.set("text", message);
+            whatsappMessage.value = message;
+            whatsappLink.href = whatsappUrl.toString();
+            whatsappLink.hidden = false;
+
+            let progressSaved = true;
+            if (!readyVouchers.includes(index)) {
+              readyVouchers.push(index);
+              try {
+                localStorage.setItem(VOUCHER_KEY, JSON.stringify(readyVouchers));
+              } catch (error) {
+                progressSaved = false;
+                console.error("Could not save birthday request progress.", error);
+              }
+            }
+
+            b.classList.add("request-ready");
+            if (index >= CONFIG.vouchers.length - 1) {
+              voucherProgress.textContent = `Your ${hasWishInput ? "wish" : "message"} is ready for Nitin — open WhatsApp and press Send. You can go back to the first card anytime. 💗`;
+              nextVoucherBtn.hidden = true;
+            } else {
+              b.classList.add("can-advance");
+              voucherGrid.classList.add("has-next");
+              voucherProgress.textContent = `Your ${hasWishInput ? "wish" : "message"} is ready for Nitin — tap Next to see the other card, or go back anytime.`;
+              nextVoucherBtn.textContent = "💌 Next surprise";
+              nextVoucherBtn.hidden = false;
+            }
+            requestStatus.textContent = progressSaved
+              ? `Your ${hasWishInput ? "wish" : "message"} is ready for Nitin. Open WhatsApp and press Send to submit it; this site can't confirm delivery.`
+              : "Your request is ready. Progress couldn't be saved in this browser, so this voucher may appear again after a reload.";
+          });
+        }
+
+        if (scratchLayer) {
+          const bounds = scratchLayer.getBoundingClientRect();
+          const scale = Math.min(window.devicePixelRatio || 1, 2);
+          scratchLayer.width = Math.max(1, Math.round(bounds.width * scale));
+          scratchLayer.height = Math.max(1, Math.round(bounds.height * scale));
+          const ctx = scratchLayer.getContext("2d", { willReadFrequently: true });
+          const width = bounds.width;
+          const height = bounds.height;
+          ctx.scale(scale, scale);
+
+          const foil = ctx.createLinearGradient(0, 0, 0, height);
+          foil.addColorStop(0, "#fff8df");
+          foil.addColorStop(0.48, "#d8c8d6");
+          foil.addColorStop(1, "#f7e7c4");
+          ctx.fillStyle = foil;
+          ctx.fillRect(0, 0, width, height);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.62)";
+          ctx.lineWidth = 3;
+          for (let x = -height; x < width; x += 24) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x + height, height);
+            ctx.stroke();
+          }
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.8)";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(10, 10, width - 20, height - 20);
+          ctx.fillStyle = "#49384a";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const labelSize = Math.max(13, Math.min(18, width / 20));
+          ctx.font = `800 ${labelSize}px Nunito, sans-serif`;
+          ctx.fillText("A LITTLE SURPRISE FOR YOU", width / 2, height / 2 - 12);
+          ctx.font = `800 ${labelSize - 1}px Nunito, sans-serif`;
+          ctx.fillText("✦ SCRATCH TO REVEAL ✦", width / 2, height / 2 + 12);
+
+          let scratching = false;
+          let scratchCount = 0;
+          function eraseAt(e) {
+            const rect = scratchLayer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath();
+            ctx.arc(x, y, 26, 0, Math.PI * 2);
+            ctx.fill();
+            scratchCount++;
+            if (scratchCount % 8 === 0) checkScratchProgress(e);
+          }
+          function checkScratchProgress(e) {
+            const pixels = ctx.getImageData(0, 0, scratchLayer.width, scratchLayer.height).data;
+            let cleared = 0;
+            for (let alpha = 3; alpha < pixels.length; alpha += 4) {
+              if (pixels[alpha] < 32) cleared++;
+            }
+            if (cleared / (pixels.length / 4) >= 0.42) revealVoucher(e);
+          }
+
+          scratchLayer.addEventListener("pointerdown", (e) => {
+            if (b.classList.contains("revealed")) return;
+            e.preventDefault();
+            e.stopPropagation();
+            scratching = true;
+            scratchLayer.setPointerCapture(e.pointerId);
+            eraseAt(e);
+          });
+          scratchLayer.addEventListener("pointermove", (e) => {
+            if (!scratching || b.classList.contains("revealed")) return;
+            e.preventDefault();
+            e.stopPropagation();
+            eraseAt(e);
+          });
+          scratchLayer.addEventListener("pointerup", (e) => {
+            if (!scratching) return;
+            scratching = false;
+            if (!b.classList.contains("revealed")) checkScratchProgress(e);
+          });
+          scratchLayer.addEventListener("pointercancel", () => {
+            scratching = false;
+          });
+          scratchLayer.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          });
+          scratchLayer.addEventListener("keydown", (e) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            revealVoucher(e);
+          });
+        }
+
+        let swipeStart = null;
+        b.addEventListener("pointerdown", (e) => {
+          if (!b.classList.contains("can-advance") || (e.pointerType === "mouse" && e.button !== 0)) return;
+          if (e.target instanceof Element && e.target.closest(".voucher-request-form")) return;
+          swipeStart = { x: e.clientX, y: e.clientY };
+          b.classList.add("is-swiping");
+          b.setPointerCapture(e.pointerId);
         });
-        $("#voucherGrid").appendChild(b);
+        b.addEventListener("pointermove", (e) => {
+          if (!swipeStart) return;
+          const deltaX = e.clientX - swipeStart.x;
+          const deltaY = e.clientY - swipeStart.y;
+          if (Math.abs(deltaX) < Math.abs(deltaY)) return;
+          e.preventDefault();
+          const offset = deltaX < 0 ? deltaX : Math.min(deltaX, 24);
+          b.style.transform = `translateX(${offset}px) rotate(${offset / 32}deg)`;
+          b.style.opacity = String(1 - Math.min(Math.abs(offset) / 1100, 0.14));
+        });
+        b.addEventListener("pointerup", (e) => {
+          if (!swipeStart) return;
+          const deltaX = e.clientX - swipeStart.x;
+          const deltaY = e.clientY - swipeStart.y;
+          swipeStart = null;
+          if (deltaX <= -88 && Math.abs(deltaX) > Math.abs(deltaY)) {
+            advanceVoucher(b, index);
+            return;
+          }
+          b.classList.remove("is-swiping");
+          b.style.removeProperty("transform");
+          b.style.removeProperty("opacity");
+        });
+        b.addEventListener("pointercancel", () => {
+          swipeStart = null;
+          b.classList.remove("is-swiping");
+          b.style.removeProperty("transform");
+          b.style.removeProperty("opacity");
+        });
+
+        if (slideDirection) {
+          if (VOUCHER_SLIDE_DURATION) {
+            const slideClass = slideDirection < 0 ? "slide-in-from-left" : "slide-in-from-right";
+            b.classList.add(slideClass);
+            b.addEventListener("animationend", () => {
+              b.classList.remove(slideClass);
+            }, { once: true });
+          }
+          scratchLayer.focus({ preventScroll: true });
+        }
+      }
+
+      previousVoucherBtn.addEventListener("click", () => {
+        if (previousVoucherBtn.disabled) return;
+        const currentCard = voucherGrid.querySelector(".voucher");
+        if (currentCard) advanceVoucher(currentCard, currentVoucherIndex, -1);
       });
+
+      nextVoucherBtn.addEventListener("click", () => {
+        if (nextVoucherBtn.disabled) return;
+        const currentCard = voucherGrid.querySelector(".voucher");
+        if (currentCard) advanceVoucher(currentCard, currentVoucherIndex);
+      });
+
+      const firstUnreadyVoucher = findNextVoucher();
+      showVoucher(firstUnreadyVoucher < 0 ? 0 : firstUnreadyVoucher);
 
       // ---------------- 8. ENTRANCE, CONTROLS, FINALE & SCROLL REVEAL ----------------
       $("#openSurpriseBtn").addEventListener("click", () => {
@@ -3477,7 +5032,6 @@
         SFX.firework();
       });
 
-      
       // ---------------- 8.5 BIRTHDAY FUN ZONE (BALLOONS, WHEEL, CATCH GAME, RUNAWAY 'NO') ----------------
       // A. Poppable Floating "19" & Heart Balloons
       function releaseBalloons(count = 10) {
@@ -3485,7 +5039,7 @@
         const styles = [
           { label: "19", col: "#ff6ea9" },
           { label: "🪷", col: "#ff8ec0" },
-          { label: "♥",  col: "#ffd166" },
+          { label: "♥", col: "#ffd166" },
           { label: "19", col: "#a87bff" },
           { label: "🍦", col: "#5ce0a8" }
         ];
@@ -3521,14 +5075,29 @@
       $("#releaseBalloonsBtn").addEventListener("click", () => releaseBalloons(12));
 
       // B. Spin the 19th Birthday Fortune Wheel
-      const WHEEL_SLICES = [
-        { short: "🍦 Ice Cream",  col: "#ff7eb3", msg: "🍦 Extra Ice Cream Scoop unlocked — your man is paying!" },
-        { short: "👑 0% Stupid",  col: "#ffd166", msg: "👑 Certified 100% Cute, 0% Stupid today (enjoy it while it lasts 😜)!" },
-        { short: "🧸 Bear Hug",   col: "#6be3b0", msg: "🧸 Giant tight bear hug IOU added to your account!" },
-        { short: "📸 Selfie Tax", col: "#b388ff", msg: "📸 Birthday Selfie Tax! Send your man a cute smiling pic right now!" },
-        { short: "🎤 Song Dare",  col: "#ff99c8", msg: "🎤 Mister AI has to sing 2 lines of a song for you on call!" },
-        { short: "🪷 Queen Wish", col: "#ffad66", msg: "🪷 Pink Lotus Queen Blessing: May every dream at 19 come true!" }
+      const wheelPrizes = [
+        "🪷 A real pink lotus bouquet from your Mannn!",
+        "🍦 Unlimited ice cream date — all on me!",
+        "🧸 One giant teddy, specially chosen for you!",
+        "😘 100 forehead kisses. No escaping!",
+        "🫂 One never-ending first hug!",
+        "💕 A whole day of princess treatment!",
+        "📸 Our first cute selfie together!",
+        "🎂 A birthday redo with your Mannn!"
       ];
+      const WHEEL_LABELS = [
+        "🪷 Flowers", "🍦 Ice Cream", "🧸 Giant Teddy", "😘 Kisses",
+        "🫂 First Hug", "💕 Princess Day", "📸 Selfie", "🎂 Birthday Redo"
+      ];
+      const WHEEL_COLORS = [
+        "#ff7eb3", "#ffd166", "#6be3b0", "#b388ff",
+        "#ff99c8", "#ffad66", "#78c9ff", "#ff8e8e"
+      ];
+      const WHEEL_SLICES = wheelPrizes.map((msg, i) => ({
+        short: WHEEL_LABELS[i],
+        col: WHEEL_COLORS[i],
+        msg
+      }));
       const wCv = $("#wheelCanvas");
       const wCtx = wCv.getContext("2d");
       let wheelAngle = 0;
@@ -3560,7 +5129,7 @@
           wCtx.rotate(a0 + arc / 2);
           wCtx.textAlign = "right";
           wCtx.fillStyle = "#2b102c";
-          wCtx.font = "800 15px Nunito, sans-serif";
+          wCtx.font = "800 13px Nunito, sans-serif";
           wCtx.fillText(sl.short, R - 16, 5);
           wCtx.restore();
         });
@@ -3627,16 +5196,17 @@
 
       // C. Catch the Treats 20-Second Arcade Mini-Game
       const TREAT_POOL = [
-        { emoji: "🍦", pts: 1 },
-        { emoji: "🍦", pts: 1 },
+        { emoji: "🍦", pts: 2 },
+        { emoji: "🍦", pts: 2 },
+        { emoji: "🍦", pts: 2 },
         { emoji: "🪷", pts: 2 },
         { emoji: "🪷", pts: 2 },
-        { emoji: "🧸", pts: 3 },
-        { emoji: "👑", pts: 5 }
+        { emoji: "🧸", pts: 5 },
+        { emoji: "💗", pts: 3 }
       ];
       let gameActive = false, gameScore = 0, gameLeft = 20;
       let gameBest = 0;
-      try { gameBest = Number(localStorage.getItem("sanjana_19_best") || "0"); } catch (e) {}
+      try { gameBest = Number(localStorage.getItem("sanjana_19_best") || "0"); } catch (e) { }
       $("#gameBest").textContent = gameBest;
       let spawnTimer = null, countTimer = null;
 
@@ -3714,12 +5284,12 @@
             if (gameScore > gameBest) {
               gameBest = gameScore;
               $("#gameBest").textContent = gameBest;
-              try { localStorage.setItem("sanjana_19_best", String(gameBest)); } catch (e) {}
+              try { localStorage.setItem("sanjana_19_best", String(gameBest)); } catch (e) { }
             }
             const title =
               gameScore >= 40 ? "Supreme Pink Lotus Queen 👑🪷" :
-              gameScore >= 24 ? "Ice Cream Champion 🍦✨" :
-              "Cutest Little Birthday Player 🧸💕";
+                gameScore >= 24 ? "Ice Cream Champion 🍦✨" :
+                  "Cutest Little Birthday Player 🧸💕";
             $("#gameMsg").textContent = `Time's up! Score: ${gameScore} — ${title}`;
             $("#startGameBtn").textContent = "🔄 Play Again";
             $("#gameOverlay").classList.remove("hidden");
@@ -3733,11 +5303,12 @@
 
       // D. Cheeky Runaway "No" Promise Card
       const NO_QUIPS = [
-        "Nice try, cute little stupid girl! 😜",
-        "Error 404: 'No' disabled by Mister AI 🤣",
+        "Nice try, I won't let you do stupidity today! 😜",
+        "Error 404: Chat Nikal Yaha seee 🤣",
+        "Mister AI has detected some nakhras! 😜🪷",
         "Not allowed on your 19th birthday! 👑",
-        "Hehe too slow! Just tap Yes already 💕",
-        "Your man rigged this button — only Yes works 😌✨"
+        "Hehe too slow! Just tap Promise, nothing else 💕",
+        "Your man rigged this button — only Promise works 😌✨"
       ];
       let noDodges = 0;
       function dodgeNo(e) {
@@ -3761,7 +5332,7 @@
         $("#noBtn").style.display = "none";
         $("#yesBtn").textContent = "✓ Promise Locked Forever 💖";
         $("#yesBtn").disabled = true;
-        $("#promiseReply").textContent = "Best decision ever, Baby! 🥹❤️ Your man is holding you to that tightest hug 🫂👑🪷";
+        $("#promiseReply").textContent = "Best decision ever, Baby! 🥹❤️ I'm holding you to that tightest hug 🫂👑🪷";
         SFX.chime();
         burst(e.clientX, e.clientY, 75);
         releaseBalloons(8);
@@ -3865,4 +5436,5 @@
     })();
   </script>
 </body>
+
 </html>
